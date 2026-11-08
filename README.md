@@ -165,6 +165,11 @@ an isolated copy of the application. The suite covers a small set of stable user
 tasks. See [`e2e/README.md`](e2e/README.md) for the commands and the rules for
 writing these tests.
 
+### Architecture tests
+
+The tests in `arch/` check the structure of the code. They run with
+`bun run test`. See [`arch/README.md`](arch/README.md).
+
 ## Changing the schema
 
 Tables live in `drizzle/schema/`. All tables share one database and migration
