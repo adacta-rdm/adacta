@@ -5,6 +5,10 @@ export default defineConfig({
 		typeAware: true,
 	},
 	plugins: ["eslint", "typescript", "unicorn", "node", "import", "jsdoc", "react", "react-perf"],
+
+	// The rules of this codebase. See arch/lint/README.md.
+	jsPlugins: ["./arch/lint/adacta.ts"],
+
 	ignorePatterns: [
 		"node_modules",
 		"build",
@@ -50,6 +54,43 @@ export default defineConfig({
 			files: ["**/*.test.ts", "**/*.test.tsx"],
 			rules: {
 				"typescript/await-thenable": "off",
+			},
+		},
+		{
+			// Other directories still have files with several exports. This entry
+			// comes before the exemptions below, because a later entry wins.
+			files: ["app/lib/**"],
+			rules: {
+				"adacta/one-export": "error",
+			},
+		},
+		{
+			// A file of test helpers may export several of them.
+			files: [
+				"**/__tests__/**",
+				"**/*.test.ts",
+				"**/*.test.tsx",
+				"**/*.e2e.ts",
+				"app/testUtils/**",
+				"e2e/**",
+			],
+			rules: {
+				"adacta/one-export": "off",
+			},
+		},
+		{
+			// A declaration file describes a module that has several exports.
+			files: ["**/*.d.ts"],
+			rules: {
+				"adacta/one-export": "off",
+			},
+		},
+		{
+			// A route module exports what React Router asks for.
+			// arch/route-modules.arch.test.ts checks these exports.
+			files: ["app/root.tsx", "app/routes/*"],
+			rules: {
+				"adacta/one-export": "off",
 			},
 		},
 	],
