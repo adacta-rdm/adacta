@@ -33,3 +33,19 @@ A real exception uses an oxlint disable comment with a reason. For example:
 ```
 
 Keep the reason specific to the file.
+
+No directory turns this rule on at present.
+
+## Modules in `app/lib`
+
+Every child of `app/lib/` is a module. A module is a file or a directory.
+`oxlint.config.ts` turns on four rules for this directory:
+
+- `unicorn/filename-case` requires kebab-case file names, and
+  `arch/lib-modules.arch.test.ts` requires the same of directories.
+- `adacta/no-single-export` reports a file directly in `app/lib/` with one
+  value export. A file inside a directory module may have one.
+- `adacta/no-re-export` reports a file that passes on values from another file.
+  Callers import from the file that defines the value.
+- `max-lines` reports a file with more than 300 lines of code. Such a file is
+  split, for example into a directory module.

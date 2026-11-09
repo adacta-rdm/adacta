@@ -39,7 +39,14 @@ export async function lint(rule: string, samples: Record<string, string>): Promi
 				jsPlugins: [plugin],
 				categories: { correctness: "off" },
 				rules: { [ruleName]: "error" },
-				overrides: oxlintConfig.overrides.filter((override) => ruleName in override.rules),
+				overrides: oxlintConfig.overrides
+					.filter((override) => ruleName in override.rules)
+					.map((override) => ({
+						files: override.files,
+						rules: Object.fromEntries(
+							Object.entries(override.rules).filter(([name]) => name === ruleName),
+						),
+					})),
 			}),
 		);
 

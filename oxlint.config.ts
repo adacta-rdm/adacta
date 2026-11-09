@@ -57,11 +57,28 @@ export default defineConfig({
 			},
 		},
 		{
-			// Other directories still have files with several exports. This entry
-			// comes before the exemptions below, because a later entry wins.
+			// Every child of app/lib is a module with a kebab-case name. A module
+			// past the line limit has to be split, for example into a directory.
 			files: ["app/lib/**"],
 			rules: {
-				"adacta/one-export": "error",
+				"adacta/no-re-export": "error",
+				"adacta/no-single-export": "error",
+				"max-lines": ["error", { max: 300, skipBlankLines: true, skipComments: true }],
+				"unicorn/filename-case": ["error", { case: "kebabCase" }],
+			},
+		},
+		{
+			// A directory is the module. Each of its files may hold one function.
+			files: ["app/lib/*/**"],
+			rules: {
+				"adacta/no-single-export": "off",
+			},
+		},
+		{
+			// A test file grows with the cases of the module it tests.
+			files: ["app/lib/**/__tests__/**"],
+			rules: {
+				"max-lines": "off",
 			},
 		},
 		{
