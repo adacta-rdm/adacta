@@ -192,7 +192,7 @@ function defaultExportName(source: string) {
 }
 
 /**
- * Returns the name that AGENTS.md gives the default export of a route file. For
+ * Returns the name that CONVENTIONS.md gives the default export of a route file. For
  * example, `samples.$batchSlug_.edit.tsx` returns `SamplesBatchSlugEdit`.
  */
 function expectedComponentName(file: string) {

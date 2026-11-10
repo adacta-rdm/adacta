@@ -69,7 +69,8 @@ export async function lint(rule: string, samples: Record<string, string>): Promi
 		if (status !== 0 && status !== 1) throw new Error(`oxlint exited with status ${status}.`);
 
 		return output.diagnostics.map((diagnostic) => ({
-			file: relative(root, diagnostic.filename),
+			// A relative diagnostic path starts at the working directory of oxlint.
+			file: relative(root, resolve(root, diagnostic.filename)),
 			rule: diagnostic.code,
 			line: diagnostic.labels[0]!.span.line,
 			message: diagnostic.message,

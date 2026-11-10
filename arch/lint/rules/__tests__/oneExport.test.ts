@@ -53,7 +53,7 @@ export default interface E {}`,
 		expect(findings).toMatchObject([
 			{
 				rule: "adacta(one-export)",
-				message: `This file has ${count} value exports. At most one is allowed.`,
+				message: expect.stringContaining(`This file has ${count} value exports.`),
 			},
 		]);
 	});

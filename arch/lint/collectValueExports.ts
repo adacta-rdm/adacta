@@ -8,21 +8,22 @@ type WildcardNode = Parameters<NonNullable<Visitors["ExportAllDeclaration"]>>[0]
 type Pattern = Parameters<NonNullable<Visitors["VariableDeclarator"]>>[0]["id"];
 
 /**
- * Returns the handlers that count the value exports of a file. Each exported
- * function, class, enum, variable binding, default export, and name in
- * `export { a, b }` counts. Types do not count. `export * from` has an unknown
- * number of exports and is passed to `onWildcard` instead.
+ * Returns the handlers that collect the names of the value exports of a file.
+ * Each exported function, class, enum, variable binding, default export, and
+ * name in `export { a, b }` has a name. A default export has the name
+ * `default`. Types are left out. `export * from` has unknown names and is
+ * passed to `onWildcard` instead.
  */
-export function countValueExports(
-	onCount: (count: number, program: ProgramNode) => void,
+export function collectValueExports(
+	onExports: (names: string[], program: ProgramNode) => void,
 	onWildcard: (node: WildcardNode) => void = () => {},
 ): Visitors {
-	let count = 0;
+	const names: string[] = [];
 
 	function bindings(pattern: Pattern): void {
 		switch (pattern.type) {
 			case "Identifier":
-				count++;
+				names.push(pattern.name);
 				break;
 			case "ObjectPattern":
 				for (const property of pattern.properties)
@@ -41,12 +42,12 @@ export function countValueExports(
 
 	return {
 		ExportDefaultDeclaration(node) {
-			if (node.declaration.type !== "TSInterfaceDeclaration") count++;
+			if (node.declaration.type !== "TSInterfaceDeclaration") names.push("default");
 		},
 		ExportAllDeclaration(node) {
 			if (node.exportKind === "type") return;
 			if (node.exported) {
-				count++;
+				names.push(exportedName(node.exported));
 			} else {
 				onWildcard(node);
 			}
@@ -64,15 +65,23 @@ export function countValueExports(
 				declaration?.type === "ClassDeclaration" ||
 				declaration?.type === "TSEnumDeclaration"
 			) {
-				if (declaration.id) count++;
+				if (declaration.id) names.push(declaration.id.name);
 			}
 
 			for (const specifier of node.specifiers) {
-				if (specifier.exportKind !== "type") count++;
+				if (specifier.exportKind !== "type") names.push(exportedName(specifier.exported));
 			}
 		},
 		"Program:exit"(node) {
-			onCount(count, node);
+			onExports(names, node);
 		},
 	};
+}
+
+/**
+ * Returns the name of an export specifier. For example, `b` in
+ * `export { a as b }` and `c` in `export { a as "c" }`.
+ */
+function exportedName(exported: { type: string; name?: string; value?: unknown }) {
+	return exported.type === "Literal" ? String(exported.value) : exported.name!;
 }

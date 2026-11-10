@@ -22,4 +22,13 @@ describe("no-re-export", () => {
 
 		expect(findings).toEqual([]);
 	});
+
+	// React Router requires the name ErrorBoundary in the route file.
+	test("ignores a route that passes on a shared component", async () => {
+		const findings = await lint("no-re-export", {
+			"app/routes/samples.tsx": 'export { A as ErrorBoundary } from "./other";',
+		});
+
+		expect(findings).toEqual([]);
+	});
 });

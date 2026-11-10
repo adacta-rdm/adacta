@@ -1,7 +1,7 @@
 import type { Rule } from "../Rule.ts";
 
 /**
- * A module does not pass on values from another file. For example,
+ * A file does not pass on values from another file. For example,
  * `export { a } from "./other"` is reported. Callers import from the file that
  * defines the value. Re-exported types are allowed.
  */
@@ -9,7 +9,8 @@ export const noReExport: Rule = {
 	meta: {
 		type: "problem",
 		messages: {
-			reExport: "A module does not re-export values. Import from the file that defines the value.",
+			reExport:
+				'This file passes on a value from another file. Callers import the file that defines the value. Remove this export and change the callers. See "No re-exports" in CONVENTIONS.md.',
 		},
 	},
 

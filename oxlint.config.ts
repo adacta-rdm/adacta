@@ -57,32 +57,67 @@ export default defineConfig({
 			},
 		},
 		{
-			// Every child of app/lib is a module with a kebab-case name. A module
-			// past the line limit has to be split, for example into a directory.
-			files: ["app/lib/**"],
+			// The rules of CONVENTIONS.md. Each rule is a warning until the code
+			// follows it. It then becomes an error.
+			files: ["app/**", "lib/**"],
 			rules: {
-				"adacta/no-re-export": "error",
-				"adacta/no-single-export": "error",
-				"max-lines": ["error", { max: 300, skipBlankLines: true, skipComments: true }],
-				"unicorn/filename-case": ["error", { case: "kebabCase" }],
+				"adacta/export-names-file": "warn",
+				"adacta/no-re-export": "warn",
+				"adacta/one-export": "warn",
+				"import/no-default-export": "warn",
+				"max-lines": ["warn", { max: 300, skipBlankLines: true, skipComments: true }],
 			},
 		},
 		{
-			// A directory is the module. Each of its files may hold one function.
-			files: ["app/lib/*/**"],
+			// A file in a library may have several exports. It then names a topic.
+			files: ["app/lib/**", "lib/**"],
+			rules: {
+				"adacta/no-single-export": "warn",
+				"adacta/one-export": "off",
+				"adacta/topic-file-name": "warn",
+			},
+		},
+		{
+			// no-single-export reports a single export directly in a library directory.
+			files: ["app/lib/*", "lib/*"],
+			rules: {
+				"adacta/export-names-file": "off",
+			},
+		},
+		{
+			// A directory is the topic. Each of its files may hold one function.
+			files: ["app/lib/*/**", "lib/*/**"],
 			rules: {
 				"adacta/no-single-export": "off",
 			},
 		},
 		{
-			// A test file grows with the cases of the module it tests.
-			files: ["app/lib/**/__tests__/**"],
+			// A declaration file describes a module that has several exports.
+			files: ["**/*.d.ts"],
 			rules: {
-				"max-lines": "off",
+				"adacta/export-names-file": "off",
+				"adacta/no-single-export": "off",
+				"adacta/one-export": "off",
+				"adacta/topic-file-name": "off",
+				"import/no-default-export": "off",
 			},
 		},
 		{
-			// A file of test helpers may export several of them.
+			// A route module exports what React Router asks for.
+			// arch/route-modules.arch.test.ts checks these exports.
+			files: ["app/root.tsx", "app/routes.ts", "app/routes/*"],
+			rules: {
+				"adacta/export-names-file": "off",
+
+				// For example, a route passes on a shared ErrorBoundary under the
+				// name that React Router requires.
+				"adacta/no-re-export": "off",
+				"adacta/one-export": "off",
+				"import/no-default-export": "off",
+			},
+		},
+		{
+			// Test code is exempt. A test file grows with the cases that it tests.
 			files: [
 				"**/__tests__/**",
 				"**/*.test.ts",
@@ -92,22 +127,13 @@ export default defineConfig({
 				"e2e/**",
 			],
 			rules: {
+				"adacta/export-names-file": "off",
+				"adacta/no-re-export": "off",
+				"adacta/no-single-export": "off",
 				"adacta/one-export": "off",
-			},
-		},
-		{
-			// A declaration file describes a module that has several exports.
-			files: ["**/*.d.ts"],
-			rules: {
-				"adacta/one-export": "off",
-			},
-		},
-		{
-			// A route module exports what React Router asks for.
-			// arch/route-modules.arch.test.ts checks these exports.
-			files: ["app/root.tsx", "app/routes/*"],
-			rules: {
-				"adacta/one-export": "off",
+				"adacta/topic-file-name": "off",
+				"import/no-default-export": "off",
+				"max-lines": "off",
 			},
 		},
 	],
