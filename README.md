@@ -206,6 +206,16 @@ there. Each runtime adds its own. See the README in its directory, for example
 | `ADACTA_DEV_USER`    | Email address of an existing user to sign in as, without the login form         |
 | `ADACTA_LOG_LEVEL`   | One of silent, fatal, error, warn, info, debug, trace. Defaults to `info`       |
 
+The Bun runtime writes application logs to stdout as one JSON object per line.
+At the default `info` level, each application request writes a completion line
+with its method, pathname, response status, duration in milliseconds, request
+ID, and user ID. The user ID is `null` when no user is signed in. Unexpected
+server errors write an additional `error` line with the same request ID,
+message, and stack. Static files served directly by the production server
+bypass request logging. Query strings, cookies, and request bodies are omitted.
+See [`lib/logger/README.md`](lib/logger/README.md) for level and event naming
+rules. The server's startup message remains plain text.
+
 `ADACTA_DEV_USER` is meant for development. It is never read when `NODE_ENV` is
 `production`.
 

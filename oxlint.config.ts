@@ -104,8 +104,9 @@ export default defineConfig({
 		},
 		{
 			// A route module exports what React Router asks for.
-			// arch/route-modules.arch.test.ts checks these exports.
-			files: ["app/root.tsx", "app/routes.ts", "app/routes/*"],
+			// arch/route-modules.arch.test.ts checks these exports. The server
+			// entry exports a default renderer and handleError for the same reason.
+			files: ["app/entry.server.tsx", "app/root.tsx", "app/routes.ts", "app/routes/*"],
 			rules: {
 				"adacta/export-names-file": "off",
 

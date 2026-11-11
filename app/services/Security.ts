@@ -17,6 +17,14 @@ export class Security {
 		this.#currentUserId = userId;
 	}
 
+	/**
+	 * Returns the identity when authentication has established one. Public
+	 * requests can finish without a user, for example the sign-in page.
+	 */
+	get optionalUserId(): string | undefined {
+		return this.#currentUserId;
+	}
+
 	get userId(): string {
 		if (this.#currentUserId === undefined) {
 			throw new Error(

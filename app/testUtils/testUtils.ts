@@ -127,9 +127,9 @@ export async function signUpTestUser(
 }
 
 /**
- * Capture error log lines from a request scope for assertions.
+ * Capture log lines from a request scope for assertions.
  */
-export function captureTestLogs(scope: ServiceContainer): string[] {
+export function captureTestLogs(scope: ServiceContainer, level = LOG_LEVEL.ERROR): string[] {
 	const lines: string[] = [];
 	const stream = new Writable({
 		write(chunk, _encoding, done) {
@@ -137,7 +137,7 @@ export function captureTestLogs(scope: ServiceContainer): string[] {
 			done();
 		},
 	});
-	scope.set(new Logger({ level: LOG_LEVEL.ERROR, stream }));
+	scope.set(new Logger({ level, stream }));
 
 	return lines;
 }

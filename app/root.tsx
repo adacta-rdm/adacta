@@ -2,6 +2,7 @@ import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 
 import { ErrorPanel, ErrorPanelAction } from "~/app/components/ErrorPanel.tsx";
 import { container } from "~/app/middleware/container.ts";
+import { requestLogging } from "~/app/middleware/requestLogging.ts";
 import interVariable from "~/vendor/inter/InterVariable-latin.woff2?url";
 
 import type { Route } from "./+types/root.ts";
@@ -29,7 +30,7 @@ export const links: Route.LinksFunction = () => [
 /**
  * Runs before every loader and action in the app.
  */
-export const middleware: Route.MiddlewareFunction[] = [container];
+export const middleware: Route.MiddlewareFunction[] = [container, requestLogging];
 
 /**
  * The theme every page is drawn in.
