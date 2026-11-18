@@ -14,13 +14,19 @@ A research data management system for experimental science, built for the
 
 ```bash
 bun install
+bun run init:dev
 bun run seed:load
 bun run dev
 ```
 
-Open <http://localhost:5173> and sign in as `dev@adacta.test` with the password
-`password`. `seed:load` loads the `demo` preset. Run `bun run seed:load pilot`
-to load `pilot` instead.
+`init:dev` creates the file `.env` for development. If `.env` exists, the
+command stops and does not change the file. Do not use this `.env` for a
+deployment.
+
+Open <http://localhost:5173>. The development server signs in the user
+`dev@adacta.test`. If `.env` does not set `ADACTA_DEV_USER`, sign in with
+`dev@adacta.test` and the password `password`. `seed:load` loads the `demo`
+preset. To load `pilot`, run `bun run seed:load pilot`.
 
 `bun run dev` and `bun run start` apply pending SQL migrations before starting
 the server. A rebuilt baseline requires a database reset. Run
@@ -66,6 +72,7 @@ See [`seed/README.md`](seed/README.md) for the image paths and supported formats
 
 | Command                       | What it does                                                          |
 | ----------------------------- | --------------------------------------------------------------------- |
+| `bun run init:dev`            | Create the development `.env` if it does not exist                    |
 | `bun run dev`                 | Migrate, then start the development server on <http://localhost:5173> |
 | `bun run build`               | Build the client and server bundles into `build/`                     |
 | `bun run build:tsrc`          | Generate runtime validators from the TypeScript declarations          |

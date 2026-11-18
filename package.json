@@ -18,6 +18,7 @@
 		"format": "oxfmt",
 		"format:check": "oxfmt --check",
 		"generate": "bun scripts/cli.ts generate",
+		"init:dev": "bun scripts/cli.ts init:dev",
 		"lint": "bun arch/report.ts && oxlint",
 		"migrations:apply": "bun scripts/cli.ts migrations:apply",
 		"migrations:baseline": "bun scripts/cli.ts migrations:baseline",

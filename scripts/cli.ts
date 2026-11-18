@@ -12,12 +12,21 @@ import { cli } from "~runtime/cli.ts";
  * See runtimes/README.md.
  */
 import { fail } from "~/scripts/helpers/fail.ts";
+import { initDev } from "~/scripts/helpers/initDev.ts";
 import { rebuildBaseline } from "~/scripts/helpers/rebuildBaseline.ts";
 import { assertPresetExists } from "~/seed/seed.ts";
 
 const [command, ...args] = process.argv.slice(2);
 
 switch (command) {
+	case "init:dev":
+		acceptNoArguments();
+		if (import.meta.env.NODE_ENV === "production") fail("Refusing production environment.");
+		if (!initDev(process.cwd())) fail("Refusing to overwrite existing .env.");
+
+		console.log("Created .env for local development. Run bun run seed:load, then bun run dev.");
+		break;
+
 	case "users:admin":
 		await cli.usersAdmin(args);
 		break;
