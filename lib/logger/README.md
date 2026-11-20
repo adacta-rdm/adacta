@@ -1,9 +1,9 @@
 # Logger
 
-`Logger` writes one JSON object per line to its configured stream. The Bun
-runtime writes to stdout. Each object has an uppercase `level`, a Unix time in
-milliseconds (`time`), and a message (`msg`). `bind()` returns a new logger
-whose fields are added to every line. The original logger keeps its fields.
+`Logger` writes one JSON object per line to a stream. The Bun runtime writes to
+stdout. Each line has an uppercase `level`, a Unix time in milliseconds
+(`time`), and a message (`msg`). `bind()` returns a new logger that adds its
+fields to each line.
 
 ```ts
 const requestLogger = logger.bind({ requestId: crypto.randomUUID() });
@@ -12,56 +12,35 @@ requestLogger.bind({ event: "request_completed", status: 200 }).info("Request co
 
 ## Levels
 
-`ADACTA_LOG_LEVEL` sets the Bun logger's threshold. It defaults to `info`.
-A threshold includes the more severe levels. For example, `warn` includes
-warnings and errors. Names are case-insensitive.
+`ADACTA_LOG_LEVEL` sets the lowest level that is written. The default is
+`info`. For example, `warn` writes warnings and errors.
 
-| Level    | Use                                                                                                                | Example                                          |
-| -------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ |
-| `silent` | Suppress all lines.                                                                                                | An isolated test runs without log output.        |
-| `fatal`  | Reserve for a failure that stops the process. No writer exists yet; this threshold suppresses the current writers. | A future startup check cannot open the database. |
-| `error`  | An operation failed unexpectedly and needs investigation.                                                          | A loader throws an error.                        |
-| `warn`   | An operation continues with a condition that may need attention.                                                   | A retry succeeds after a temporary failure.      |
-| `info`   | Record routine operation boundaries.                                                                               | A request completes with status 200 or 404.      |
-| `debug`  | Explain a decision while diagnosing a problem.                                                                     | A parser selects a particular file format.       |
-| `trace`  | Follow detailed steps during diagnosis.                                                                            | A parser advances to the next section.           |
-
-The examples for levels other than request completion and unexpected errors
-are guidance for later callers. They do not add log lines to the application.
+| Level    | Use                                                  |
+| -------- | ---------------------------------------------------- |
+| `silent` | Write nothing, for example in an isolated test       |
+| `fatal`  | A failure that stops the process                     |
+| `error`  | An unexpected failure that needs investigation       |
+| `warn`   | The operation continues, but something needs a check |
+| `info`   | The start or end of a routine operation              |
+| `debug`  | A decision, to find the cause of a problem           |
+| `trace`  | Detailed steps, to find the cause of a problem       |
 
 ## Events and fields
 
-An `event` is a stable lowercase name with words separated by underscores.
-Name the subject, operation, and result. For example,
-`sample_slug_allocation_failed` means that allocating a sample slug failed.
-Use `msg` for a short explanation. Put values needed for filtering in separate
-fields. Keep identifiers out of event names.
+- An `event` is a stable name in lowercase with underscores. It names the
+  subject, the operation, and the result, for example `request_completed`.
+- `msg` gives a short explanation. Values for filters go into their own fields.
+  Identifiers do not go into event names.
+- `app/middleware/requestLogging.ts` gives each request a new UUID as
+  `requestId`. It ignores request ID headers from the client.
+- `request_completed` (`info`) has `requestId`, `method`, `path`, `status`,
+  `durationMs`, and `userId`. `userId` is `null` if nobody is signed in.
+- `request_failed` (`error`) has `requestId`, the error message in `msg`, and
+  `stack`. A redirect or a response that a loader throws writes no line.
+- Static files that `runtimes/bun/server.ts` serves directly are not logged.
 
-The application writes these request events:
+## Privacy
 
-- `request_completed` at `info`: `requestId`, `method`, `path`, `status`,
-  `durationMs`, and `userId`. `userId` is `null` when no user is signed in, for
-  example on the sign-in page. The duration is rounded to whole milliseconds.
-  It ends when the response is available; it does not include delivery of its
-  body.
-- `request_failed` at `error`: `requestId`, the error message in `msg`, and
-  `stack`. It is written for the same errors that React Router's default
-  writes with `console.error`. For example, a 404 for an unknown address is
-  written with the message `No route matches URL "/missing"`. A response
-  thrown during rendering is written as "Response with status 410". Other
-  values are converted to a string. A value that is not an `Error` has a null
-  stack. An aborted request writes no line. A redirect or a response thrown by
-  a loader or action never reaches the handler and writes no line.
-
-`app/middleware/requestLogging.ts` generates a UUID for every request after
-container creation. It replaces the request container's logger with a bound
-logger before authentication, loaders, and actions run. Incoming request ID
-headers are ignored. Existing callers that resolve the logger from this
-container receive the ID too. `app/entry.server.tsx` writes unexpected errors
-through that logger.
-
-Log only the pathname of a URL. Query strings can carry recovery tokens.
-Do not log passwords, cookies, session tokens, or request bodies. Review error
-messages before adding a caller because an exception can contain sensitive
-input. Static files served directly by `runtimes/bun/server.ts` bypass the
-request middleware.
+- Log only the path of a URL. Query strings can contain recovery tokens.
+- Do not log passwords, cookies, session tokens, or request bodies.
+- An error message can contain sensitive input. Check it before you log it.

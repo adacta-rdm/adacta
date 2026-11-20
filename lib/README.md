@@ -1,30 +1,12 @@
 # `lib`
 
-This directory contains project-agnostic modules with clearly separated
-concerns. Each direct child has the boundaries needed for use as a standalone
-project. This is a design criterion; extraction is optional.
+Modules that know nothing about Adacta. Each direct child could be a separate
+project.
 
-## Dependency boundary
-
-Modules in `lib/` depend only on runtime APIs, third-party packages, and other
-modules in `lib/`. They have no dependencies on another top-level directory in
-this repository. Application-specific values and collaborators enter through
-their public APIs.
-
-## Contents
-
-| Path                 | Purpose                                                                                       |
-| -------------------- | --------------------------------------------------------------------------------------------- |
-| `env/`               | Reads environment values as typed values.                                                     |
-| `form-values/`       | Reads submitted form fields as typed values.                                                  |
-| `git-commit/`        | Reads the current Git commit and whether files have changed.                                  |
-| `id53/`              | Generates and reads 53-bit IDs that increase within a sequence.                               |
-| `logger/`            | Writes structured log messages to a stream.                                                   |
-| `parallel-lines/`    | Turns a route of right-angled segments into parallel lines.                                   |
-| `service-container/` | Resolves services and provides independently configurable scopes.                             |
-| `sqlite-errors/`     | Translates unique-constraint and foreign key failures of any SQLite driver into typed errors. |
-| `storage-engine/`    | The common interface for storing files as streams. A runtime provides the implementation.     |
-| `tsrc/`              | Generates runtime validators from TypeScript declarations.                                    |
-
-Tests live beside the source. Each module's public API and tests are meaningful
-without knowledge of the Adacta application.
+- A module in `lib/` imports only runtime APIs, third-party packages, and other
+  modules in `lib/`. It imports nothing from another top-level directory of
+  this repository.
+- Values and collaborators that belong to Adacta come in through the public API
+  of the module.
+- The public API and the tests of a module make sense without knowledge of
+  Adacta.

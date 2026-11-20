@@ -3,11 +3,8 @@
 # Local environment and secrets
 .env
 /env/
-/AGENTS.md
 
 # Editor and OS files
-.idea
-.vscode
 .DS_Store
 
 # Build and tool output
@@ -17,7 +14,6 @@
 # Local database files and scratch space
 temp/
 scratch
-.scratch
 
 # Leftovers from the v1 and v2 trees
 .adacta
@@ -38,3 +34,10 @@ scratch
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Local tool files. Dot files at the root are local, except these.
+/.*
+!/.github/
+!/.gitignore
+AGENTS.md
+CLAUDE.md

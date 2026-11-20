@@ -37,5 +37,3 @@ Use the manufacturer's model designation for the product. Serial numbers and uni
 A manufacturer can have a logo. A product can have a photograph. Products in the same series can share one photograph. A manufacturer without a logo shows the first letter of its name.
 
 Catalog images are stored as original files. The application keeps their original bytes and records who added them and when.
-
-Catalog images currently enter the application with the seed preset. The catalog pages do not provide image upload or editing controls. The demo preset includes a logo and a photograph of a fictional flow controller.

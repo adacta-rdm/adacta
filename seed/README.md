@@ -1,91 +1,51 @@
 # Seed presets
 
 `bun run seed:load [preset]` deletes the local data and loads one directory
-under `presets/`. The default preset is `demo`. User records come
-from `users/`. The development user is recorded as the creator of seeded
-catalog records and image files.
+under `presets/`. The default preset is `demo`. The users come from `users/`.
+The development user is the creator of the seeded catalog records and images.
 
 ## Inventory
 
-Each file in `presets/<preset>/inventory/` describes a rig or equipment unit.
-Its `kind` selects the table. A rig supplies its own `name`. Equipment has
-no name field and requires a `product` key. Its product supplies its name.
-The rig or product name supplies the URL slug. Rigs use
-`/inventory/rigs/<slug>` and equipment uses `/inventory/equipment/<slug>`.
-The seed chooses slugs within each kind. A rig and an equipment unit may share
-a slug. The record and its slug are written in one batch.
+Each file in `presets/<preset>/inventory/` describes a rig or an equipment
+unit. Its `kind` selects the table.
 
-The optional `location` object uses `building`, `room`, and `position`:
+- A rig has its own `name`. Equipment has no name. It names a product by the
+  manufacturer directory and the product file, for example
+  `{ "product": "mettler-toledo/xs205" }`. An unknown product stops the seed.
+- The name of the rig or the product gives the slug. See
+  [drizzle/README.md](../drizzle/README.md#slugs).
+- The optional `location` has `building`, `room`, and `position`, all as text.
+  For example: `{ "building": "B3", "room": "101a", "position": "Bench 2" }`.
+  An item without a fixed place has no `location`.
 
-```json
-{ "location": { "building": "B3", "room": "101", "position": "Bench 2" } }
-```
+## Diagrams
 
-Building and room names are text because they can contain letters and numbers,
-such as "B3" and "101a". The optional `position` describes a place within the
-room, for example "Bench 2" or "Cabinet A". An entry without a fixed place
-omits `location`.
+A diagram node can link to equipment with the file name of the inventory item,
+without `.json`. For example, `"equipment": "pressure-sensor"` links the
+symbol to `inventory/pressure-sensor.json`.
 
-Equipment names a product by its manufacturer directory and product filename:
+## Catalog
 
-```json
-{ "product": "mettler-toledo/xs205" }
-```
-
-The catalog loads before the inventory. An unknown product stops the seed.
-The demo analytical balance links to the Mettler Toledo XS205 product.
-The spare controller uses the DFC-100 product. The demo Micro GC 490 and the
-pilot Gas Chromatograph 8890 use products under Agilent Technologies.
-The demo methanation rig links two DFC-100 controllers and one DTT-100
-temperature transmitter in building B7, room 12. Their serial numbers are
-`DFC-0101`, `DFC-0102`, and `DTT-0101`. The P&ID symbol keys `FIRC_101`,
-`FIRC_102`, and `TI_101` connect them to the dataset in `e2e/files/`.
-New catalog products may contain only a name and product number. Their
-subtitle, specifications, channels, and images are optional.
-
-## Catalog channels and specifications
-
-A channel may name a `quantityKind`, for example `"VolumeFlowRate"` for a
-flow measurement or setpoint. A specification line may use the same key:
-
-```json
-{ "name": "Maximum inlet pressure", "value": "10 bar", "quantityKind": "Pressure" }
-```
-
-The key is optional. For example, a seal material has only a name and value:
-
-```json
-{ "name": "Seal material", "value": "FKM" }
-```
-
-Each `quantityKind` must be a key of `QUANTITY_KINDS` in
-`app/lib/quantities.ts`. An unknown kind stops the seed. For a specification,
-the error names the product, the line, and the kind. It directs the author to
-add the kind to `app/lib/quantities.ts`. A line without the key stores no
-quantity kind. Both product specifications and specifications under a
-series' `shared` field support this key.
+- A new product needs only a name and a product number. All other fields are
+  optional.
+- A channel or a specification line can have a `quantityKind`, for example
+  `{ "name": "Maximum inlet pressure", "value": "10 bar", "quantityKind": "Pressure" }`.
+  The kind must be a key of `QUANTITY_KINDS` in `app/lib/quantities.ts`. An
+  unknown kind stops the seed.
 
 ## Catalog images
 
-Each catalog manufacturer has a directory with `manufacturer.json`, optional
-`products/` and `series/` directories, and its image files. The JSON fields
-`logo` and `image` name paths relative to the manufacturer directory:
+Each manufacturer directory has `manufacturer.json`, optional `products/` and
+`series/` directories, and its image files.
 
-```json
-{ "name": "Adacta Demo Instruments", "logo": "images/manufacturer-logo.svg" }
-```
-
-A product can name its own image. A series can name an image under `shared`.
-The product's own image takes precedence over the shared image.
-
-`seedCatalog` stores referenced images through `UploadManager`. Paths are
-normalized and imported once per manufacturer. For example, products naming
-`images/controller.webp` and `./images/controller.webp` share one file ID.
-All images of a manufacturer share one upload ID. Different manufacturers
-receive separate uploads, even when their image bytes are equal.
-
-The original file name is the last segment of the path. The extension sets
-the media type. Extension matching ignores case.
+- `logo` and `image` name paths relative to the manufacturer directory, for
+  example `"logo": "images/manufacturer-logo.svg"`.
+- A series can name an image under `shared`. The image of a product has
+  priority over the image of its series.
+- The seed stores each image once per manufacturer as an original file. For
+  example, `images/controller.webp` and `./images/controller.webp` give one
+  file.
+- The extension sets the media type, without regard to case:
 
 | Extensions      | Media type      |
 | --------------- | --------------- |
@@ -95,22 +55,5 @@ the media type. Extension matching ignores case.
 | `.gif`          | `image/gif`     |
 | `.svg`          | `image/svg+xml` |
 
-An unsupported extension or a missing referenced file stops the seed. The
-error names the image path and the JSON record that refers to it. Image
-references are checked before any bytes for that manufacturer are staged.
-Files that no JSON record names are not imported.
-
-The database stores `Manufacturer.logoFileId` and `Product.imageFileId` as
-references to `OriginalFile.id`. The application serves the bytes through
-`/files/originals/<file id>`. This route requires a signed-in user and sends
-`Cache-Control: private, max-age=31536000, immutable`.
-
-The demo preset includes a drawn SVG logo and a generated photograph of a
-fictional flow controller. Each image is under 20 KB.
-
-## Tests
-
-`__tests__/seedPID.test.ts` checks that `seedPID` resolves equipment links by inventory filename key.
-It uses a temporary diagram.
-A diagram node can set `equipment` to the filename of an equipment inventory item without `.json`.
-For example, `"equipment": "pressure-sensor"` links a symbol to `inventory/pressure-sensor.json`.
+An unsupported extension or a missing file stops the seed. The error names the
+image path and the JSON record.
