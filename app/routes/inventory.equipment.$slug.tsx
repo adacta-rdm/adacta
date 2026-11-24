@@ -4,13 +4,13 @@
 import { and, asc, eq, isNull, sql } from "drizzle-orm";
 import { Link } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import { ArchivedNotice } from "~/app/components/ArchivedNotice.tsx";
 import { KindIcon } from "~/app/components/KindIcon.tsx";
 import type { BreadcrumbHandle } from "~/app/components/PageBreadcrumbs.tsx";
 import { ProductIdentity } from "~/app/components/ProductIdentity.tsx";
 import { formatTimestamp } from "~/app/lib/dates.ts";
 import { formatLocation } from "~/app/lib/location.ts";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Heading, Subheading } from "~/catalyst-ui/heading.tsx";
 import { Text } from "~/catalyst-ui/text.tsx";

@@ -1,8 +1,8 @@
 import { eq } from "drizzle-orm";
 import { Outlet } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import type { BreadcrumbHandle } from "~/app/components/PageBreadcrumbs.tsx";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { SampleBatch } from "~/drizzle/schema/SampleBatch.ts";
 

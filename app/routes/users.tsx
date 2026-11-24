@@ -2,8 +2,8 @@ import { isAPIError } from "better-auth/api";
 import { and, asc, eq, gt, like, max, sql } from "drizzle-orm";
 import { data, Form, redirect, useNavigation, useFetcher } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import type { BreadcrumbHandle } from "~/app/components/PageBreadcrumbs.tsx";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { UserAccess, UserRoleError } from "~/app/services/UserAccess.ts";
 import { UserInvitations, InvitationError } from "~/app/services/UserInvitations.ts";

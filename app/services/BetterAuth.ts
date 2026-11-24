@@ -1,6 +1,7 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { betterAuth } from "better-auth";
-import { createAuthMiddleware } from "better-auth/api";
+import { APIError, createAuthEndpoint, createAuthMiddleware } from "better-auth/api";
+import { setSessionCookie } from "better-auth/cookies";
 import { and, eq, like } from "drizzle-orm";
 
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
@@ -118,6 +119,37 @@ export const BetterAuth = service(
 				});
 			}),
 		},
+		plugins: [
+			{
+				id: "adacta-development-session",
+				endpoints: {
+					createDevelopmentSession: createAuthEndpoint.serverOnly(
+						{ method: "POST" },
+						async (ctx) => {
+							if (ctx.headers?.has("x-api-key")) throw new APIError("FORBIDDEN");
+
+							// Only trusted server code can sign in as the configured development user.
+							const email =
+								import.meta.env.NODE_ENV === "production"
+									? undefined
+									: env.string("ADACTA_DEV_USER", undefined);
+							if (email === undefined) throw new APIError("FORBIDDEN");
+
+							const record = await ctx.context.internalAdapter.findUserByEmail(email);
+							if (!record)
+								throw new APIError("BAD_REQUEST", {
+									message: `ADACTA_DEV_USER "${email}" was not found in the database.`,
+								});
+
+							const session = await ctx.context.internalAdapter.createSession(record.user.id);
+							if (!session) throw new APIError("INTERNAL_SERVER_ERROR");
+							await setSessionCookie(ctx, { session, user: record.user });
+							return ctx.json({ userId: record.user.id });
+						},
+					),
+				},
+			},
+		],
 
 		// Better Auth writes through the application logger. A test run therefore
 		// stays quiet. A server keeps its messages in one place.

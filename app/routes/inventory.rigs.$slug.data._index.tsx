@@ -2,10 +2,10 @@ import { ChartBarIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
 import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { Link } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import { TimeSeriesSparkline } from "~/app/components/TimeSeriesSparkline.tsx";
 import { datasetCharts } from "~/app/lib/datasetCharts.ts";
 import type { DatasetSummary } from "~/app/lib/datasetSummary.ts";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Subheading } from "~/catalyst-ui/heading.tsx";
 import { Text } from "~/catalyst-ui/text.tsx";

@@ -1,7 +1,10 @@
 import { describe, expect, test } from "bun:test";
 
 import { BetterAuth } from "~/app/services/BetterAuth.ts";
-import { setupEmptyTestDatabaseEnvironment } from "~/app/testUtils/testUtils.ts";
+import {
+	setupEmptyTestDatabaseEnvironment,
+	setupTestRequestScope,
+} from "~/app/testUtils/testUtils.ts";
 import { MissingEnvError } from "~/lib/env/Env.ts";
 
 /**
@@ -21,6 +24,66 @@ function inProduction<T>(body: () => T): T {
 }
 
 describe("BetterAuth", () => {
+	describe("createDevelopmentSession", () => {
+		test("requires the development user setting", async () => {
+			const scope = await setupTestRequestScope();
+
+			const response = await scope
+				.get(BetterAuth)
+				.api.createDevelopmentSession({ asResponse: true });
+
+			expect(response.status).toBe(403);
+			expect(response.headers.getSetCookie()).toEqual([]);
+		});
+
+		test("rejects an API-key request", async () => {
+			const scope = await setupTestRequestScope({ ADACTA_DEV_USER: "test.user@example.com" });
+
+			const response = await scope.get(BetterAuth).api.createDevelopmentSession({
+				headers: new Headers({ "X-API-Key": "supplied-api-key" }),
+				asResponse: true,
+			});
+
+			expect(response.status).toBe(403);
+			expect(response.headers.getSetCookie()).toEqual([]);
+		});
+
+		test("cannot be called through the authentication HTTP handler", async () => {
+			const scope = await setupTestRequestScope({ ADACTA_DEV_USER: "test.user@example.com" });
+			const auth = scope.get(BetterAuth);
+
+			const response = await auth.handler(
+				new Request("http://localhost:5173/api/auth/create-development-session", {
+					method: "POST",
+				}),
+			);
+
+			expect(response.status).toBe(404);
+			expect(response.headers.getSetCookie()).toEqual([]);
+		});
+
+		test("refuses to create a development session in production", async () => {
+			const scope = await setupTestRequestScope({
+				ADACTA_DEV_USER: "test.user@example.com",
+				ADACTA_AUTH_SECRET: "test-secret-that-is-long-enough-for-production",
+			});
+			const auth = scope.get(BetterAuth);
+			let response: Response;
+			const previous = process.env.NODE_ENV;
+
+			try {
+				process.env.NODE_ENV = "production";
+				response = await auth.api.createDevelopmentSession({ asResponse: true });
+			} finally {
+				if (previous === undefined) delete process.env.NODE_ENV;
+				else process.env.NODE_ENV = previous;
+			}
+
+			expect(response!.status).toBe(403);
+			expect(response!.headers.getSetCookie()).toEqual([]);
+		});
+	});
+
 	test("takes the base URL from ADACTA_URL", async () => {
 		const container = await setupEmptyTestDatabaseEnvironment({
 			ADACTA_URL: "https://adacta.example",

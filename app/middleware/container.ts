@@ -1,7 +1,7 @@
 import { createAppContainer } from "~runtime/appContainer.ts";
 
 import type { Route } from "~/.react-router/types/app/+types/root.ts";
-import { services } from "~/app/.server/context.ts";
+import { services } from "~/app/services.server.ts";
 
 /**
  * Gives every request its own service container. Services resolved during a

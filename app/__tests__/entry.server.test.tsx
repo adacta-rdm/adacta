@@ -8,9 +8,9 @@ import {
 	type ServerBuild,
 } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import handleRequest, { handleError } from "~/app/entry.server.tsx";
 import { requestLogging } from "~/app/middleware/requestLogging.ts";
+import { services } from "~/app/services.server.ts";
 import { captureTestLogs, setupTestEnvironment } from "~/app/testUtils/testUtils.ts";
 import { LOG_LEVEL } from "~/lib/logger/Logger.ts";
 

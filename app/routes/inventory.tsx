@@ -2,7 +2,6 @@ import { BuildingOffice2Icon } from "@heroicons/react/20/solid";
 import { and, eq, isNull, notExists, sql } from "drizzle-orm";
 import { Outlet, useMatches, useRouteLoaderData } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import { KindIcon, type InventoryKind } from "~/app/components/KindIcon.tsx";
 import type { BreadcrumbHandle } from "~/app/components/PageBreadcrumbs.tsx";
 import type { LeftSidebarHandle } from "~/app/layout/routeSidebar.ts";
@@ -15,6 +14,7 @@ import {
 } from "~/app/layout/sidebarTreeStyles.ts";
 import { inventoryEntryPath } from "~/app/lib/inventory.ts";
 import { groupByLocation, type Building, type Located } from "~/app/lib/location.ts";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { SidebarItem, SidebarLabel, SidebarSection } from "~/catalyst-ui/sidebar.tsx";
 import { Equipment } from "~/drizzle/schema/Equipment.ts";

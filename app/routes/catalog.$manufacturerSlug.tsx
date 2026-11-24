@@ -8,10 +8,10 @@ import { ArrowTopRightOnSquareIcon } from "@heroicons/react/20/solid";
 import { and, count, countDistinct, eq, isNull } from "drizzle-orm";
 import { Link, Outlet, href } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import { ManufacturerLogo } from "~/app/components/ManufacturerLogo.tsx";
 import type { BreadcrumbHandle } from "~/app/components/PageBreadcrumbs.tsx";
 import { useCatalogSelection } from "~/app/route-components/CatalogSelection.tsx";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Heading } from "~/catalyst-ui/heading.tsx";
 import { Manufacturer } from "~/drizzle/schema/Manufacturer.ts";

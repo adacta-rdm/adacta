@@ -1,6 +1,6 @@
 import { asc } from "drizzle-orm";
 
-import { services } from "~/app/.server/context.ts";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { User } from "~/drizzle/schema/BetterAuth.ts";
 

@@ -2,8 +2,8 @@ import { describe, expect, mock, test } from "bun:test";
 
 import { RouterContextProvider } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import { container } from "~/app/middleware/container.ts";
+import { services } from "~/app/services.server.ts";
 
 describe("container", () => {
 	test("gives each request its own service container", async () => {

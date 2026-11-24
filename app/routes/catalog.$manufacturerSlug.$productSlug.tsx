@@ -8,12 +8,12 @@
 import { and, asc, eq, isNotNull, isNull } from "drizzle-orm";
 import { Link } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import type { BreadcrumbHandle } from "~/app/components/PageBreadcrumbs.tsx";
 import { ProductIdentity } from "~/app/components/ProductIdentity.tsx";
 import { quantityKindName } from "~/app/lib/quantities.ts";
 import { compareSpecifications } from "~/app/lib/specificationComparison.ts";
 import { useCatalogSelection } from "~/app/route-components/CatalogSelection.tsx";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Badge } from "~/catalyst-ui/badge.tsx";
 import { Heading, Subheading } from "~/catalyst-ui/heading.tsx";

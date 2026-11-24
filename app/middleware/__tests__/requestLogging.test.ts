@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
-import { services } from "~/app/.server/context.ts";
 import { requestLogging } from "~/app/middleware/requestLogging.ts";
+import { services } from "~/app/services.server.ts";
 import { Security } from "~/app/services/Security.ts";
 import { createMiddlewareArgs } from "~/app/testUtils/createMiddlewareArgs.ts";
 import { captureTestLogs, setupTestEnvironment } from "~/app/testUtils/testUtils.ts";

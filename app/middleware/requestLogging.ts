@@ -1,6 +1,6 @@
 import type { MiddlewareFunction } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
+import { services } from "~/app/services.server.ts";
 import { Security } from "~/app/services/Security.ts";
 import { Logger } from "~/lib/logger/Logger.ts";
 

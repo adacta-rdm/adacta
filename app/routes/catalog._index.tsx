@@ -1,11 +1,11 @@
 import { eq, isNull } from "drizzle-orm";
 import { Link, href, useNavigation } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import { ListPanel, ListEmpty, ListView } from "~/app/components/ListPanel.tsx";
 import { ListTable, ListTableHead } from "~/app/components/ListTable.tsx";
 import { CatalogSelection, useCatalogSelection } from "~/app/route-components/CatalogSelection.tsx";
 import { ListFilter } from "~/app/route-components/ListFilter.tsx";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Heading } from "~/catalyst-ui/heading.tsx";
 import { Manufacturer } from "~/drizzle/schema/Manufacturer.ts";

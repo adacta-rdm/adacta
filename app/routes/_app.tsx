@@ -19,7 +19,7 @@ import { AppLayout } from "~/app/layout/AppLayout.tsx";
 import { leftSidebarFromMatches, rightSidebarFromMatches } from "~/app/layout/routeSidebar.ts";
 import { appendUniqueFiles } from "~/app/lib/appendUniqueFiles.ts";
 import { sidebarCollapsedFromCookie, sidebarWidthFromCookie } from "~/app/lib/sidebarWidth.ts";
-import { sessionAuth } from "~/app/middleware/authentication.ts";
+import { sessionAuth } from "~/app/middleware/sessionAuth.ts";
 import { ImportFileSelectionProvider } from "~/app/route-components/ImportFilesSidebar.tsx";
 
 import type { Route } from "./+types/_app.ts";

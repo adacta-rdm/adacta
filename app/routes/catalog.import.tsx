@@ -1,8 +1,8 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { data, Form, Link, redirect, useNavigation } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import { availableSlug } from "~/app/lib/slugs.ts";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Security } from "~/app/services/Security.ts";
 import { Heading, Subheading } from "~/catalyst-ui/heading.tsx";

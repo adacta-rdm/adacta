@@ -1,4 +1,4 @@
-import { services } from "~/app/.server/context.ts";
+import { services } from "~/app/services.server.ts";
 import { OriginalFileNotFoundError, UploadManager } from "~/app/services/UploadManager.ts";
 import { parseId53 } from "~/lib/id53/parseId53.ts";
 import { FileNotFoundError } from "~/lib/storage-engine/FileNotFoundError.ts";

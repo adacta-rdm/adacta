@@ -3,13 +3,13 @@ import { alias } from "drizzle-orm/sqlite-core";
 import { parquetReadObjects } from "hyparquet";
 import { Link } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import type { BreadcrumbHandle } from "~/app/components/PageBreadcrumbs.tsx";
 import { TimeSeriesChart } from "~/app/components/TimeSeriesChart.tsx";
 import { datasetCharts } from "~/app/lib/datasetCharts.ts";
 import type { DatasetSidecar } from "~/app/lib/datasetSidecar.ts";
 import type { DatasetSummary } from "~/app/lib/datasetSummary.ts";
 import { inventoryEntryPath } from "~/app/lib/inventory.ts";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Dataset } from "~/drizzle/schema/Dataset.ts";
 import { DatasetColumn } from "~/drizzle/schema/DatasetColumn.ts";

@@ -8,7 +8,7 @@ import {
 	type RouterContextProvider,
 } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
+import { services } from "~/app/services.server.ts";
 import { Logger } from "~/lib/logger/Logger.ts";
 
 export const streamTimeout = 5_000;

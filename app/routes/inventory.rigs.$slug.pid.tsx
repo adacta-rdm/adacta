@@ -11,7 +11,6 @@ import {
 } from "react-router";
 
 import { isPIDGraph } from "@/tsrc/app/lib/PID";
-import { services } from "~/app/.server/context.ts";
 import { PIDEditor } from "~/app/components/PIDEditor.tsx";
 import { PIDSidecarPanel } from "~/app/components/PIDSidecarPanel.tsx";
 import { usePIDWorkspace } from "~/app/components/PIDWorkspaceContext.tsx";
@@ -22,6 +21,7 @@ import type { PIDGraph, PIDLength, PIDLengthUnit } from "~/app/lib/PID.ts";
 import { isValidArrowConfiguration } from "~/app/lib/PIDEdgeArrows.ts";
 import { inventoryEntryPath } from "~/app/lib/inventory.ts";
 import { parentsFirst } from "~/app/lib/parentsFirst.ts";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { PIDManager } from "~/app/services/PIDManager.ts";
 import { pidSidecarSkeleton } from "~/app/services/PIDSidecar.ts";

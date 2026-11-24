@@ -1,13 +1,13 @@
 import { and, eq, isNull, isNotNull, notExists } from "drizzle-orm";
 import { data, Form, Link, redirect, useNavigation } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import { ArchiveButton } from "~/app/components/ArchiveButton.tsx";
 import { ListPanel, ListEmpty, ListView } from "~/app/components/ListPanel.tsx";
 import { ListTable, ListTableHead } from "~/app/components/ListTable.tsx";
 import { formatTimestamp } from "~/app/lib/dates.ts";
 import { formatLocation } from "~/app/lib/location.ts";
 import { ListFilter } from "~/app/route-components/ListFilter.tsx";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Heading, Subheading } from "~/catalyst-ui/heading.tsx";
 import { Equipment } from "~/drizzle/schema/Equipment.ts";

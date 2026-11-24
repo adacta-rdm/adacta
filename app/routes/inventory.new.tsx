@@ -2,9 +2,9 @@ import { and, asc, eq, isNull } from "drizzle-orm";
 import { useState } from "react";
 import { data, Form, Link, redirect, useNavigation } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import { inventoryEntryPath } from "~/app/lib/inventory.ts";
 import { availableSlug, slugify } from "~/app/lib/slugs.ts";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Security } from "~/app/services/Security.ts";
 import { Combobox, ComboboxOption } from "~/catalyst-ui/combobox.tsx";

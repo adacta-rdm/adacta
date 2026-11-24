@@ -12,9 +12,9 @@
 import { and, asc, eq, isNotNull, isNull } from "drizzle-orm";
 import { Link } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import { compareSpecifications, type Specification } from "~/app/lib/specificationComparison.ts";
 import { CatalogSelection, useCatalogSelection } from "~/app/route-components/CatalogSelection.tsx";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Subheading } from "~/catalyst-ui/heading.tsx";
 import { Text } from "~/catalyst-ui/text.tsx";

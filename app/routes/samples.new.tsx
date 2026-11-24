@@ -1,11 +1,11 @@
 import { eq } from "drizzle-orm";
 import { data, Form, Link, redirect, useNavigation } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import type { BreadcrumbHandle } from "~/app/components/PageBreadcrumbs.tsx";
 import { SampleBatchFields } from "~/app/components/SampleBatchFields.tsx";
 import { readSampleBatchFields } from "~/app/lib/sampleBatchFields.ts";
 import { availableSlug } from "~/app/lib/slugs.ts";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Security } from "~/app/services/Security.ts";
 import { Heading } from "~/catalyst-ui/heading.tsx";

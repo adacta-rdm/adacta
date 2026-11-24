@@ -11,13 +11,13 @@ import {
 	useSubmit,
 } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import type { BreadcrumbHandle } from "~/app/components/PageBreadcrumbs.tsx";
 import { UploadForm } from "~/app/components/UploadForm.tsx";
 import type { LeftSidebarHandle } from "~/app/layout/routeSidebar.ts";
 import { sidecarBundle } from "~/app/lib/sidecarBundle.ts";
 import { SelectedFilesSidebar } from "~/app/route-components/ImportFilesSidebar.tsx";
 import type { AppContext, DropContext } from "~/app/routes/_app.tsx";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Security } from "~/app/services/Security.ts";
 import { UploadManager } from "~/app/services/UploadManager.ts";

@@ -7,8 +7,8 @@ import {
 import { asc, desc, eq, isNull } from "drizzle-orm";
 import { Link } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import type { BreadcrumbHandle } from "~/app/components/PageBreadcrumbs.tsx";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Heading, Subheading } from "~/catalyst-ui/heading.tsx";
 import { Dataset } from "~/drizzle/schema/Dataset.ts";

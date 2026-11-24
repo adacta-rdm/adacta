@@ -2,7 +2,6 @@ import { BeakerIcon, PlusIcon } from "@heroicons/react/20/solid";
 import { asc, isNull } from "drizzle-orm";
 import { Outlet, useLocation, useMatches, useRouteLoaderData } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import type { BreadcrumbHandle } from "~/app/components/PageBreadcrumbs.tsx";
 import type { LeftSidebarHandle } from "~/app/layout/routeSidebar.ts";
 import {
@@ -13,6 +12,7 @@ import {
 	SIDEBAR_TREE_ROW,
 } from "~/app/layout/sidebarTreeStyles.ts";
 import { type BatchGroup, groupBatchesByComposition } from "~/app/lib/batchComposition.ts";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { SidebarItem, SidebarLabel, SidebarSection } from "~/catalyst-ui/sidebar.tsx";
 import type { Entity } from "~/drizzle/Schema.ts";

@@ -1,6 +1,6 @@
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
+import { services } from "~/app/services.server.ts";
 import { BetterAuth } from "~/app/services/BetterAuth.ts";
 
 /**

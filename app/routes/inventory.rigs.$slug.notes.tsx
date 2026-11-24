@@ -2,13 +2,13 @@ import { FormDataParseError } from "@remix-run/form-data-parser";
 import { eq } from "drizzle-orm";
 import { data, redirect } from "react-router";
 
-import { services } from "~/app/.server/context.ts";
 import type { BreadcrumbHandle } from "~/app/components/PageBreadcrumbs.tsx";
 import { parseZonedDateTime } from "~/app/lib/dates.ts";
 import { inventoryEntryPath } from "~/app/lib/inventory.ts";
 import { readNoteFormData } from "~/app/lib/noteFormData.ts";
 import { noteErrorsWithFileRetry } from "~/app/lib/notes.ts";
 import { NoteList } from "~/app/route-components/NoteList.tsx";
+import { services } from "~/app/services.server.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { NoteManager, NoteNotFoundError } from "~/app/services/NoteManager.ts";
 import { UploadManager } from "~/app/services/UploadManager.ts";
