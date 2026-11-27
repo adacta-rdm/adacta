@@ -43,9 +43,12 @@ describe("id53", () => {
 	// last millisecond used by the previous test.
 	beforeEach(() => configureId53());
 
+	// The last test sets another epoch. Test files that run later in the same
+	// process need the default epoch.
 	afterEach(() => {
 		setSystemTime();
 		mock.restore();
+		configureId53();
 	});
 
 	test("an ID encodes the millisecond in which it was generated", () => {

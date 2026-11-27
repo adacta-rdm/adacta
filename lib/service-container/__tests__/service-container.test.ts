@@ -9,14 +9,14 @@ import {
 	type Mock,
 } from "bun:test";
 
+import { parameter } from "../keys.ts";
 import {
 	MultipleServiceInstancesError,
-	parameter,
 	service,
 	Service,
 	ServiceContainer,
 	ServiceNotConfiguredError,
-} from "../ServiceContainer.ts";
+} from "../service-container.ts";
 
 describe("ServiceContainer", () => {
 	let spyA: Mock<() => void>;

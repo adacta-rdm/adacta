@@ -2,9 +2,9 @@ import { describe, expect, test } from "bun:test";
 
 import * as equipmentRoute from "~/app/routes/inventory.equipment.$slug.tsx";
 import * as entryRoute from "~/app/routes/inventory.rigs.$slug.tsx";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import { createTestEquipment, createTestRig } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 
 describe("inventory.rigs.$slug", () => {
 	describe("loader", () => {

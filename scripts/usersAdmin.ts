@@ -9,7 +9,7 @@ import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { UserAccess } from "~/app/services/UserAccess.ts";
 import { UserProvisioning } from "~/app/services/UserProvisioning.ts";
 import { User } from "~/drizzle/schema/BetterAuth.ts";
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 
 export async function usersAdmin(args: string[], container: ServiceContainer): Promise<void> {
 	const [command, ...options] = args;

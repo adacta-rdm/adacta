@@ -8,14 +8,14 @@ import * as batchPage from "~/app/routes/samples.$batchSlug._index.tsx";
 import * as batchLayout from "~/app/routes/samples.$batchSlug.tsx";
 import * as samplesRoute from "~/app/routes/samples.tsx";
 import { createMiddlewareArgs } from "~/app/testUtils/createMiddlewareArgs.ts";
-import { createTestBatch } from "~/app/testUtils/testRecords.ts";
-import { testRoute } from "~/app/testUtils/testRoute.ts";
 import {
 	setupEmptyTestDatabaseEnvironment,
 	setupTestRequestScope,
 	signInTestUser,
 	signUpTestUser,
-} from "~/app/testUtils/testUtils.ts";
+} from "~/app/testUtils/test-environment.ts";
+import { createTestBatch } from "~/app/testUtils/testRecords.ts";
+import { testRoute } from "~/app/testUtils/testRoute.ts";
 
 describe("_app", () => {
 	describe("loader", () => {

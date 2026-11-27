@@ -7,9 +7,9 @@ import { EmailSender } from "~/app/services/EmailSender.ts";
 import { Security } from "~/app/services/Security.ts";
 import { UserAccess } from "~/app/services/UserAccess.ts";
 import { CapturedEmailSender } from "~/app/testUtils/CapturedEmailSender.ts";
+import { setupTestRequestScope, TEST_USER } from "~/app/testUtils/test-environment.ts";
 import { createTestUser } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope, TEST_USER } from "~/app/testUtils/testUtils.ts";
 import { Verification } from "~/drizzle/schema/BetterAuth.ts";
 
 // These requests carry no session cookie, as with ADACTA_DEV_USER.

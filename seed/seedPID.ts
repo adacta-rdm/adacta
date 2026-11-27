@@ -27,7 +27,7 @@ import { defaultEndArrow, isValidArrowConfiguration } from "~/app/lib/PIDEdgeArr
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { PIDManager } from "~/app/services/PIDManager.ts";
 import { Equipment } from "~/drizzle/schema/Equipment.ts";
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 import { jsonFiles, keyOf, readJson } from "~/seed/files.ts";
 
 /**

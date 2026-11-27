@@ -9,6 +9,7 @@ import { action, loader } from "~/app/routes/inventory.rigs.$slug.pid.tsx";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Security } from "~/app/services/Security.ts";
 import { createMiddlewareArgs } from "~/app/testUtils/createMiddlewareArgs.ts";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import {
 	createTestManufacturer,
 	createTestProduct,
@@ -17,11 +18,10 @@ import {
 	createTestRig,
 } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 import { Equipment } from "~/drizzle/schema/Equipment.ts";
 import { PIDNode } from "~/drizzle/schema/PIDNode.ts";
 import { Rig } from "~/drizzle/schema/Rig.ts";
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 
 const graph: PIDGraph = {
 	nodes: [

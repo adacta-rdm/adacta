@@ -4,8 +4,8 @@ import { requestLogging } from "~/app/middleware/requestLogging.ts";
 import { services } from "~/app/services.server.ts";
 import { Security } from "~/app/services/Security.ts";
 import { createMiddlewareArgs } from "~/app/testUtils/createMiddlewareArgs.ts";
-import { captureTestLogs, setupTestEnvironment } from "~/app/testUtils/testUtils.ts";
-import { LOG_LEVEL, Logger } from "~/lib/logger/Logger.ts";
+import { captureTestLogs, setupTestEnvironment } from "~/app/testUtils/test-environment.ts";
+import { LOG_LEVEL, Logger } from "~/lib/logger/logger.ts";
 
 describe("requestLogging", () => {
 	test("binds an independent request ID and writes one completion line without request secrets", async () => {

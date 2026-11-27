@@ -5,7 +5,7 @@ import { eq } from "drizzle-orm";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { BetterAuth } from "~/app/services/BetterAuth.ts";
 import { UserProvisioning } from "~/app/services/UserProvisioning.ts";
-import { setupEmptyTestDatabaseEnvironment } from "~/app/testUtils/testUtils.ts";
+import { setupEmptyTestDatabaseEnvironment } from "~/app/testUtils/test-environment.ts";
 import { User } from "~/drizzle/schema/BetterAuth.ts";
 import { Env } from "~/lib/env/Env.ts";
 

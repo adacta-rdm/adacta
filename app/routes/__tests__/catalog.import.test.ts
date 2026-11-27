@@ -3,6 +3,7 @@ import { describe, expect, test } from "bun:test";
 import * as importRoute from "~/app/routes/catalog.import.tsx";
 import * as entryRoute from "~/app/routes/inventory.equipment.$slug.tsx";
 import { listedInventory } from "~/app/testUtils/listedInventory.ts";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import {
 	createTestManufacturer,
 	createTestProduct,
@@ -11,7 +12,6 @@ import {
 	createTestEquipment,
 } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 
 describe("catalog import", () => {
 	describe("loader", () => {

@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 
 import { loader } from "~/app/routes/files.originals.$fileId.ts";
 import { createMiddlewareArgs } from "~/app/testUtils/createMiddlewareArgs.ts";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import { createTestUpload } from "~/app/testUtils/testRecords.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 
 describe("original file download", () => {
 	test("downloads the original bytes with their file metadata", async () => {

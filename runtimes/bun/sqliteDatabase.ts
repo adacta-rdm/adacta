@@ -12,7 +12,7 @@ import type {
 } from "~/app/services/ApplicationDatabase.ts";
 import { authRelations } from "~/drizzle/schema/BetterAuth.ts";
 import type { Env } from "~/lib/env/Env.ts";
-import { translateErrors } from "~/lib/sqlite-errors/translateErrors.ts";
+import { translateErrors } from "~/lib/sqlite-errors/translate-errors.ts";
 
 /**
  * Returns the local database path from ADACTA_DB_DIR.

@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 
 import * as filesRoute from "~/app/routes/files._index.tsx";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import { createTestDataset, createTestUpload } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 
 describe("files index loader", () => {
 	test("shows empty sections before files are uploaded", async () => {

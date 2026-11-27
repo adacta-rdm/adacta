@@ -14,6 +14,7 @@ import * as notesRoute from "~/app/routes/inventory.rigs.$slug.notes.tsx";
 import * as pidRoute from "~/app/routes/inventory.rigs.$slug.pid.tsx";
 import * as rigRoute from "~/app/routes/inventory.rigs.$slug.tsx";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import {
 	createTestEquipment,
 	createTestPIDNode,
@@ -24,7 +25,6 @@ import {
 	createTestRig,
 } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 import { Equipment } from "~/drizzle/schema/Equipment.ts";
 import { Rig } from "~/drizzle/schema/Rig.ts";
 

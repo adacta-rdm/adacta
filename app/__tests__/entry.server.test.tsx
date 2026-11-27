@@ -11,8 +11,8 @@ import {
 import handleRequest, { handleError } from "~/app/entry.server.tsx";
 import { requestLogging } from "~/app/middleware/requestLogging.ts";
 import { services } from "~/app/services.server.ts";
-import { captureTestLogs, setupTestEnvironment } from "~/app/testUtils/testUtils.ts";
-import { LOG_LEVEL } from "~/lib/logger/Logger.ts";
+import { captureTestLogs, setupTestEnvironment } from "~/app/testUtils/test-environment.ts";
+import { LOG_LEVEL } from "~/lib/logger/logger.ts";
 
 describe("server entry", () => {
 	test("logs one unexpected loader error with the completion line's request ID", async () => {

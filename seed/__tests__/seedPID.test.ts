@@ -6,8 +6,8 @@ import { join } from "node:path";
 import { eq } from "drizzle-orm";
 
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import { createTestEquipment, createTestRig } from "~/app/testUtils/testRecords.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 import { PIDNode } from "~/drizzle/schema/PIDNode.ts";
 import { seedPID } from "~/seed/seedPID.ts";
 

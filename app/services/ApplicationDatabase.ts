@@ -6,7 +6,7 @@ import type { AnyRelations } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import type { SQLiteAsyncDatabase } from "drizzle-orm/sqlite-core";
 
-import { service } from "~/lib/service-container/ServiceContainer.ts";
+import { service } from "~/lib/service-container/service-container.ts";
 
 /**
  * Every query result is typed as a promise. Callers therefore await it.

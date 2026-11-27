@@ -1,4 +1,4 @@
-import { Service } from "~/lib/service-container/ServiceContainer.ts";
+import { Service } from "~/lib/service-container/service-container.ts";
 
 /**
  * The authenticated identity for the current request scope.

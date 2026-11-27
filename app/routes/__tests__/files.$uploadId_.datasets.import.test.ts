@@ -15,6 +15,7 @@ import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Security } from "~/app/services/Security.ts";
 import { UploadManager } from "~/app/services/UploadManager.ts";
 import { createMiddlewareArgs } from "~/app/testUtils/createMiddlewareArgs.ts";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import {
 	createTestEquipment,
 	createTestManufacturer,
@@ -23,7 +24,6 @@ import {
 	createTestUpload,
 } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 import { Channel } from "~/drizzle/schema/Channel.ts";
 import { Dataset } from "~/drizzle/schema/Dataset.ts";
 import { Equipment } from "~/drizzle/schema/Equipment.ts";

@@ -8,7 +8,7 @@ import { UserEmailAlreadyExistsError, UserManager } from "~/app/services/UserMan
 import { accountEmail } from "~/app/services/accountEmail.ts";
 import { Account, User, Verification } from "~/drizzle/schema/BetterAuth.ts";
 import { Env } from "~/lib/env/Env.ts";
-import { Service } from "~/lib/service-container/ServiceContainer.ts";
+import { Service } from "~/lib/service-container/service-container.ts";
 
 export class InvitationError extends Error {}
 

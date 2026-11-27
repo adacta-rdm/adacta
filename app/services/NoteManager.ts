@@ -29,7 +29,7 @@ import { NoteAttachment } from "~/drizzle/schema/NoteAttachment.ts";
 import { OriginalFile } from "~/drizzle/schema/OriginalFile.ts";
 import { Sample } from "~/drizzle/schema/Sample.ts";
 import { id53 } from "~/lib/id53/id53.ts";
-import { Service } from "~/lib/service-container/ServiceContainer.ts";
+import { Service } from "~/lib/service-container/service-container.ts";
 import { UniqueConstraintViolationError } from "~/lib/sqlite-errors/UniqueConstraintViolationError.ts";
 
 export interface NoteInput {

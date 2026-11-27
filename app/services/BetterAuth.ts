@@ -15,8 +15,8 @@ import {
 	Verification,
 } from "~/drizzle/schema/BetterAuth.ts";
 import { Env } from "~/lib/env/Env.ts";
-import { Logger } from "~/lib/logger/Logger.ts";
-import { service } from "~/lib/service-container/ServiceContainer.ts";
+import { Logger } from "~/lib/logger/logger.ts";
+import { service } from "~/lib/service-container/service-container.ts";
 
 /**
  * A secret is needed to sign cookies and tokens. Development uses this one. A

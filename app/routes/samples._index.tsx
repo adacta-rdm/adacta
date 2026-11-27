@@ -41,8 +41,8 @@ import { User } from "~/drizzle/schema/BetterAuth.ts";
 import { Sample } from "~/drizzle/schema/Sample.ts";
 import { SampleBatch } from "~/drizzle/schema/SampleBatch.ts";
 import { FormValues } from "~/lib/form-values/FormValues.ts";
-import { Logger } from "~/lib/logger/Logger.ts";
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import { Logger } from "~/lib/logger/logger.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 
 import type { Route } from "./+types/samples._index.ts";
 

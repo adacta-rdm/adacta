@@ -17,7 +17,7 @@ import { Security } from "~/app/services/Security.ts";
 import { Id } from "~/drizzle/schema/Id.ts";
 import { SampleBatch } from "~/drizzle/schema/SampleBatch.ts";
 import { id53 } from "~/lib/id53/id53.ts";
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 import { jsonFiles, keyOf, readJson, seedPath } from "~/seed/files.ts";
 
 /**

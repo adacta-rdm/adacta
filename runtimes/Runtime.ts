@@ -9,7 +9,7 @@ import type * as e2eEnvironment from "~runtime/e2eEnvironment.ts";
 import type * as testEnvironment from "~runtime/testEnvironment.ts";
 
 import type { EnvSource } from "~/lib/env/Env.ts";
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 
 /**
  * Returns the type of a module when it provides every export of the contract,

@@ -26,8 +26,8 @@ import { User } from "~/drizzle/schema/BetterAuth.ts";
 import { Sample } from "~/drizzle/schema/Sample.ts";
 import { SampleBatch } from "~/drizzle/schema/SampleBatch.ts";
 import { parseId53 } from "~/lib/id53/parseId53.ts";
-import { Logger } from "~/lib/logger/Logger.ts";
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import { Logger } from "~/lib/logger/logger.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 
 import type { Route } from "./+types/samples.$batchSlug._index.ts";
 

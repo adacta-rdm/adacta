@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { parallelLines } from "~/lib/parallel-lines/ParallelLines.ts";
+import { parallelLines } from "~/lib/parallel-lines/parallel-lines.ts";
 
 /**
  * Reads a path of straight segments back into its points, so a test can state
@@ -28,7 +28,9 @@ describe("parallelLines", () => {
 	test("places one line on each side of a horizontal route", () => {
 		const lines = parallelLines("M 0 0 L 100 0", options);
 
-		const sides = [points(lines.left), points(lines.right)].map((side) => side[0][1]).sort();
+		const sides = [points(lines.left), points(lines.right)]
+			.map((side) => side[0][1])
+			.sort((a, b) => a - b);
 
 		expect(sides).toEqual([-3, 3]);
 	});

@@ -4,9 +4,9 @@ import { action } from "~/app/routes/files.import.tsx";
 import * as importRoute from "~/app/routes/files.import.tsx";
 import { UploadManager } from "~/app/services/UploadManager.ts";
 import { createMiddlewareArgs } from "~/app/testUtils/createMiddlewareArgs.ts";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import { createTestRig } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 import { parseId53 } from "~/lib/id53/parseId53.ts";
 
 describe("files import route", () => {

@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 
 import { ForeignKeyViolationError } from "~/lib/sqlite-errors/ForeignKeyViolationError.ts";
 import { UniqueConstraintViolationError } from "~/lib/sqlite-errors/UniqueConstraintViolationError.ts";
-import { translateError, withTranslatedErrors } from "~/lib/sqlite-errors/translateErrors.ts";
+import { translateError, withTranslatedErrors } from "~/lib/sqlite-errors/translate-errors.ts";
 
 const cause = new Error("The driver's error.");
 

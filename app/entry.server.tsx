@@ -9,7 +9,7 @@ import {
 } from "react-router";
 
 import { services } from "~/app/services.server.ts";
-import { Logger } from "~/lib/logger/Logger.ts";
+import { Logger } from "~/lib/logger/logger.ts";
 
 export const streamTimeout = 5_000;
 

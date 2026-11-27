@@ -3,7 +3,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Security } from "~/app/services/Security.ts";
 import { User } from "~/drizzle/schema/BetterAuth.ts";
-import { Service } from "~/lib/service-container/ServiceContainer.ts";
+import { Service } from "~/lib/service-container/service-container.ts";
 
 export type UserRole = "user" | "admin";
 

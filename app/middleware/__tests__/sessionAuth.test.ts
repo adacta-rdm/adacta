@@ -11,7 +11,7 @@ import {
 	TEST_USER,
 	signInTestUser,
 	signUpTestUser,
-} from "~/app/testUtils/testUtils.ts";
+} from "~/app/testUtils/test-environment.ts";
 import { Session } from "~/drizzle/schema/BetterAuth.ts";
 
 describe("sessionAuth", () => {

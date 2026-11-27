@@ -2,7 +2,7 @@ import { asc, count, eq } from "drizzle-orm";
 
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Account, User } from "~/drizzle/schema/BetterAuth.ts";
-import { Service } from "~/lib/service-container/ServiceContainer.ts";
+import { Service } from "~/lib/service-container/service-container.ts";
 import { UniqueConstraintViolationError } from "~/lib/sqlite-errors/UniqueConstraintViolationError.ts";
 
 /**

@@ -26,6 +26,15 @@ describe("FormValues", () => {
 			expect(() => values({}).string("name")).toThrow(/name/);
 		});
 
+		test("rejects a file submitted in a text field", () => {
+			// A hand-made request can send a file under any name. Read as text, it
+			// would become "[object File]".
+			const form = new FormData();
+			form.set("name", new File(["text"], "name.txt"));
+
+			expect(() => new FormValues(form).string("name", "")).toThrow(InvalidFormFieldTypeError);
+		});
+
 		test("reads a blank field as empty", () => {
 			expect(values({ name: "   " }).string("name")).toBe("");
 		});

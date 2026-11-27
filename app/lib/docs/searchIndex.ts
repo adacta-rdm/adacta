@@ -7,7 +7,7 @@ export type { SearchResult } from "~/app/lib/docs/searchConfig.ts";
 
 /**
  * Client-side docs search. The index itself is built in Node at build time
- * (see ../../../lib/docsSearchIndexPlugin and buildDocsSearchIndex) and is
+ * (see ../../../lib/docs/docsSearchIndexPlugin and buildDocsSearchIndex) and is
  * delivered to the browser as the `virtual:docs-search-index` module: serialized
  * FlexSearch shards plus a url→metadata map. This module only rehydrates and
  * queries them; no Markdoc, no markdown, and no tokenization run in the browser.

@@ -9,7 +9,7 @@ import {
 	UploadManager,
 	UploadNotFoundError,
 } from "~/app/services/UploadManager.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import { Id } from "~/drizzle/schema/Id.ts";
 import { OriginalFile } from "~/drizzle/schema/OriginalFile.ts";
 import { StorageEngine } from "~/lib/storage-engine/StorageEngine.ts";

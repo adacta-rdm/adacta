@@ -5,7 +5,7 @@ import { Security } from "~/app/services/Security.ts";
  * The setup command resets and migrates the database before loading these fixtures.
  */
 import { UserProvisioning } from "~/app/services/UserProvisioning.ts";
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 import { jsonFiles, keyOf, readJson, seedPath, subdirs } from "~/seed/files.ts";
 import { seedCatalog } from "~/seed/seedCatalog.ts";
 import { seedInventory } from "~/seed/seedInventory.ts";

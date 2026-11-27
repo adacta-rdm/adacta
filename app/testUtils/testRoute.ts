@@ -5,7 +5,7 @@
 import { type UNSAFE_DataWithResponseInit } from "react-router";
 
 import { createMiddlewareArgs } from "~/app/testUtils/createMiddlewareArgs.ts";
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 
 type Handler = (args: never) => unknown;
 type RouteModule = { loader?: Handler; action?: Handler };

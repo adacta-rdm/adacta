@@ -5,9 +5,9 @@ import * as uploadRoute from "~/app/routes/files.$uploadId.tsx";
 import { Security } from "~/app/services/Security.ts";
 import { UploadManager } from "~/app/services/UploadManager.ts";
 import { createMiddlewareArgs } from "~/app/testUtils/createMiddlewareArgs.ts";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import { createTestDataset, createTestUpload } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 
 describe("uploaded files loader", () => {
 	test("offers dataset import for one CSV and one TOML sidecar", async () => {

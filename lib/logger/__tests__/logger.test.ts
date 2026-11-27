@@ -1,8 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { Writable } from "node:stream";
 
-import { LOG_LEVEL, Logger, logLevelFromName } from "~/lib/logger/Logger.ts";
-import { SilentLogger } from "~/lib/logger/SilentLogger.ts";
+import { LOG_LEVEL, Logger, logLevelFromName } from "~/lib/logger/logger.ts";
 
 /**
  * A stream that keeps what was written to it, one entry per line.
@@ -52,9 +51,9 @@ describe("Logger", () => {
 		expect(lines.map((line) => JSON.parse(line).msg)).toEqual(["written"]);
 	});
 
-	test("a silent logger writes nothing", () => {
+	test("a logger at the silent level writes nothing", () => {
 		const { lines, stream } = capture();
-		const logger = new SilentLogger();
+		const logger = new Logger({ level: LOG_LEVEL.SILENT, stream });
 
 		logger.error("dropped");
 		logger.warn("dropped");
@@ -64,7 +63,7 @@ describe("Logger", () => {
 		// the missing lines above are meaningful.
 		new Logger({ level: LOG_LEVEL.INFO, stream }).info("written");
 
-		expect(lines).toHaveLength(1);
+		expect(lines.map((line) => JSON.parse(line).msg)).toEqual(["written"]);
 	});
 
 	describe("bind", () => {

@@ -4,7 +4,7 @@ import { createLocalAccountIssuer } from "better-auth/db";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import type { UserRole } from "~/app/services/UserAccess.ts";
 import { Account, User } from "~/drizzle/schema/BetterAuth.ts";
-import { Service } from "~/lib/service-container/ServiceContainer.ts";
+import { Service } from "~/lib/service-container/service-container.ts";
 
 /**
  * Trusted provisioning for seeds, tests, and the operator CLI; never exposed by HTTP.

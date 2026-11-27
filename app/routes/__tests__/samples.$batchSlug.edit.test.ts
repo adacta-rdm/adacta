@@ -3,9 +3,9 @@ import { describe, expect, test } from "bun:test";
 import * as batchRoute from "~/app/routes/samples.$batchSlug._index.tsx";
 import * as editRoute from "~/app/routes/samples.$batchSlug.edit.tsx";
 import { Security } from "~/app/services/Security.ts";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import { createTestBatch } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 import { ForeignKeyViolationError } from "~/lib/sqlite-errors/ForeignKeyViolationError.ts";
 
 describe("samples.$batchSlug.edit", () => {

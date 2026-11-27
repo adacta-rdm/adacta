@@ -2,7 +2,7 @@ import type { MiddlewareFunction } from "react-router";
 
 import { services } from "~/app/services.server.ts";
 import { Security } from "~/app/services/Security.ts";
-import { Logger } from "~/lib/logger/Logger.ts";
+import { Logger } from "~/lib/logger/logger.ts";
 
 /**
  * Binds the request ID before downstream services resolve their logger.

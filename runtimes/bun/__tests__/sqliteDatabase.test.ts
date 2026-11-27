@@ -8,7 +8,7 @@ import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 import { PID_EDGE_KINDS } from "~/app/lib/PID.ts";
 import { QUANTITY_KINDS } from "~/app/lib/quantities.ts";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
-import { signUpTestUser } from "~/app/testUtils/testUtils.ts";
+import { signUpTestUser } from "~/app/testUtils/test-environment.ts";
 import { User } from "~/drizzle/schema/BetterAuth.ts";
 import { Channel } from "~/drizzle/schema/Channel.ts";
 import { Manufacturer } from "~/drizzle/schema/Manufacturer.ts";
@@ -17,7 +17,7 @@ import { Product } from "~/drizzle/schema/Product.ts";
 import { QuantityKind } from "~/drizzle/schema/QuantityKind.ts";
 import { Rig } from "~/drizzle/schema/Rig.ts";
 import { Env } from "~/lib/env/Env.ts";
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 import { migrateSqliteDatabase, sqliteDatabasePath } from "~/runtimes/bun/sqliteDatabase.ts";
 import { createTestAppContainer } from "~/runtimes/bun/testEnvironment.ts";
 

@@ -7,7 +7,7 @@ import { EntityAlreadyExistsError } from "~/app/lib/error/EntityAlreadyExistsErr
 import { SlugAllocationError } from "~/app/lib/error/SlugAllocationError.ts";
 import { type BatchStatements, ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Security } from "~/app/services/Security.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import type { Entity, NewEntity } from "~/drizzle/Schema.ts";
 import { Id } from "~/drizzle/schema/Id.ts";
 import { Sample } from "~/drizzle/schema/Sample.ts";

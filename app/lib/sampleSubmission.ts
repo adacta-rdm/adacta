@@ -20,7 +20,7 @@ import { Id } from "~/drizzle/schema/Id.ts";
 import { Note } from "~/drizzle/schema/Note.ts";
 import { Sample } from "~/drizzle/schema/Sample.ts";
 import type { FormValues } from "~/lib/form-values/FormValues.ts";
-import type { Logger } from "~/lib/logger/Logger.ts";
+import type { Logger } from "~/lib/logger/logger.ts";
 
 export type SampleErrors = Partial<Record<"form" | "name", string>>;
 

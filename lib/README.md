@@ -10,3 +10,11 @@ project.
   of the module.
 - The public API and the tests of a module make sense without knowledge of
   Adacta.
+
+## File conventions
+
+Direct files name topics in kebab case and have several value exports or none.
+Within a topic directory, a file with one value export is named after it. A
+file with several exports has a kebab-case topic name. Values are imported from
+their defining files. Error classes beside another export do not count. Test
+files are exempt from these rules.

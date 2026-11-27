@@ -4,10 +4,10 @@ This directory has the setup routines and the record helpers for tests.
 
 ## Setup routines
 
-A test gets its services from a container that a routine in `testUtils.ts`
-creates. Then each test starts the same way as the app. Do not create a
-`ServiceContainer` yourself, also not for a service without dependencies. Use
-the smallest routine that the test needs:
+A test gets its services from a container that a routine in
+`test-environment.ts` creates. Then each test starts the same way as the app.
+Do not create a `ServiceContainer` yourself, also not for a service without
+dependencies. Use the smallest routine that the test needs:
 
 - `setupTestEnvironment()`: an empty database and empty file storage. No
   migrations have run.

@@ -3,7 +3,7 @@ import { describe, expect, test } from "bun:test";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { Security } from "~/app/services/Security.ts";
 import { UserManager, UserEmailAlreadyExistsError } from "~/app/services/UserManager.ts";
-import { setupTestUserEnvironment, signUpTestUser } from "~/app/testUtils/testUtils.ts";
+import { setupTestUserEnvironment, signUpTestUser } from "~/app/testUtils/test-environment.ts";
 import { Account, User } from "~/drizzle/schema/BetterAuth.ts";
 
 // Route tests also cover these results. These service tests cover the shared user directory.

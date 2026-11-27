@@ -29,7 +29,7 @@ describe("directoryNamedAfterFile", () => {
 	});
 
 	test("ignores lib", () => {
-		const files = [sourceFile("lib/logger/Logger.ts")];
+		const files = [sourceFile("lib/logger/logger.ts")];
 
 		const findings = directoryNamedAfterFile.run(files);
 

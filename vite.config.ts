@@ -4,8 +4,8 @@ import { reactRouter } from "@react-router/dev/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
-import { docsSearchIndexPlugin } from "./lib/docsSearchIndexPlugin.ts";
-import { docsTitlesPlugin } from "./lib/docsTitlesPlugin.ts";
+import { docsSearchIndexPlugin } from "./lib/docs/docsSearchIndexPlugin.ts";
+import { docsTitlesPlugin } from "./lib/docs/docsTitlesPlugin.ts";
 import { readGitCommit } from "./lib/git-commit/readGitCommit.ts";
 
 export default defineConfig({

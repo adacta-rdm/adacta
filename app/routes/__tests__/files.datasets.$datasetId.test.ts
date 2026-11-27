@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 
 import * as detailRoute from "~/app/routes/files.datasets.$datasetId.tsx";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import { createTestDataset } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 
 describe("dataset detail loader", () => {
 	test("shows the stored dataset row and source metadata", async () => {

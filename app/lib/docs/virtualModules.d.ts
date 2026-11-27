@@ -15,7 +15,7 @@ declare module "virtual:docs-titles" {
 
 	/**
 	 * The title of every doc, keyed by slug. Produced by
-	 * lib/docsTitlesPlugin.ts from the frontmatter of app/docs/*.md.
+	 * lib/docs/docsTitlesPlugin.ts from the frontmatter of app/docs/*.md.
 	 */
 	export const titles: Record<string, DocTitle>;
 }

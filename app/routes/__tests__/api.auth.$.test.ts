@@ -10,9 +10,13 @@ import { Security } from "~/app/services/Security.ts";
 import { UserAccess } from "~/app/services/UserAccess.ts";
 import { CapturedEmailSender } from "~/app/testUtils/CapturedEmailSender.ts";
 import { createMiddlewareArgs } from "~/app/testUtils/createMiddlewareArgs.ts";
+import {
+	setupTestRequestScope,
+	signInTestUser,
+	TEST_USER,
+} from "~/app/testUtils/test-environment.ts";
 import { createTestUser } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope, signInTestUser, TEST_USER } from "~/app/testUtils/testUtils.ts";
 import { Session, User, Verification } from "~/drizzle/schema/BetterAuth.ts";
 
 const origin = "http://localhost:5173";

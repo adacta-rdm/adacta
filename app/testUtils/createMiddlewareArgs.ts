@@ -15,7 +15,7 @@ import { mock } from "bun:test";
 import { RouterContextProvider } from "react-router";
 
 import { services } from "~/app/services.server.ts";
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 
 const DEFAULT_URL = "http://localhost/";
 

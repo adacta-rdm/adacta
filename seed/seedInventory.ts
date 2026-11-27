@@ -21,7 +21,7 @@ import { Id } from "~/drizzle/schema/Id.ts";
 import { Product } from "~/drizzle/schema/Product.ts";
 import { Rig } from "~/drizzle/schema/Rig.ts";
 import { id53 } from "~/lib/id53/id53.ts";
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 import { jsonFiles, keyOf, readJson, seedPath } from "~/seed/files.ts";
 
 /**

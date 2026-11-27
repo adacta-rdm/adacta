@@ -5,7 +5,7 @@
  */
 import { describe, expect, test } from "bun:test";
 
-import { setupEmptyTestStorageEnvironment } from "~/app/testUtils/testUtils.ts";
+import { setupEmptyTestStorageEnvironment } from "~/app/testUtils/test-environment.ts";
 import { FileAlreadyExistsError } from "~/lib/storage-engine/FileAlreadyExistsError.ts";
 import { FileNotFoundError } from "~/lib/storage-engine/FileNotFoundError.ts";
 import { StorageEngine } from "~/lib/storage-engine/StorageEngine.ts";

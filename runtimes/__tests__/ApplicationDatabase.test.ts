@@ -14,7 +14,7 @@ import { sql } from "drizzle-orm";
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
-import { setupEmptyTestDatabaseEnvironment } from "~/app/testUtils/testUtils.ts";
+import { setupEmptyTestDatabaseEnvironment } from "~/app/testUtils/test-environment.ts";
 import { ForeignKeyViolationError } from "~/lib/sqlite-errors/ForeignKeyViolationError.ts";
 import { UniqueConstraintViolationError } from "~/lib/sqlite-errors/UniqueConstraintViolationError.ts";
 

@@ -1,4 +1,4 @@
-import { service } from "~/lib/service-container/ServiceContainer.ts";
+import { service } from "~/lib/service-container/service-container.ts";
 
 export type EmailMessage = { to: string; subject: string; text: string; html: string };
 

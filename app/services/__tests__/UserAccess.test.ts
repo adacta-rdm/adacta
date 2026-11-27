@@ -3,9 +3,9 @@ import { describe, expect, test } from "bun:test";
 import * as usersRoute from "~/app/routes/users.tsx";
 import { Security } from "~/app/services/Security.ts";
 import { UserAccess } from "~/app/services/UserAccess.ts";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import { createTestUser } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 
 describe("UserAccess", () => {
 	describe("setRole", () => {

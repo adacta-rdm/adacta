@@ -5,7 +5,7 @@ import type { NewEntity } from "~/drizzle/Schema.ts";
 import { Id } from "~/drizzle/schema/Id.ts";
 import { OriginalFile } from "~/drizzle/schema/OriginalFile.ts";
 import { id53 } from "~/lib/id53/id53.ts";
-import { Service } from "~/lib/service-container/ServiceContainer.ts";
+import { Service } from "~/lib/service-container/service-container.ts";
 import { StorageEngine } from "~/lib/storage-engine/StorageEngine.ts";
 
 /**

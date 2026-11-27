@@ -6,7 +6,7 @@ import { type BatchStatements, ApplicationDatabase } from "~/app/services/Applic
 import { NoteManager, NoteNotFoundError, type NoteInput } from "~/app/services/NoteManager.ts";
 import { Security } from "~/app/services/Security.ts";
 import { UploadManager } from "~/app/services/UploadManager.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import { Id } from "~/drizzle/schema/Id.ts";
 import { Note } from "~/drizzle/schema/Note.ts";
 import { NoteAttachment } from "~/drizzle/schema/NoteAttachment.ts";
@@ -15,7 +15,7 @@ import { Rig } from "~/drizzle/schema/Rig.ts";
 import { Sample } from "~/drizzle/schema/Sample.ts";
 import { SampleBatch } from "~/drizzle/schema/SampleBatch.ts";
 import { id53 } from "~/lib/id53/id53.ts";
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 
 /**
  * An ID that no note has.

@@ -5,13 +5,13 @@ import { createRoutesStub } from "react-router";
 
 import * as appRoute from "~/app/routes/_app.tsx";
 import * as inventoryRoute from "~/app/routes/inventory.tsx";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import {
 	createTestEquipment,
 	createTestPIDNode,
 	createTestRig,
 } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 
 describe("inventory", () => {
 	describe("loader", () => {

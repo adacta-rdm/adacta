@@ -3,7 +3,7 @@ import { BaseEdge, getSmoothStepPath, type EdgeProps } from "@xyflow/react";
 import type { PIDEdgeKind } from "~/app/lib/PID.ts";
 import { positionOnOrthogonalPath, defaultEndArrow } from "~/app/lib/PIDEdgeArrows.ts";
 import { edgeKind, type PIDEdge } from "~/app/lib/PIDEditorGraph.ts";
-import { parallelLines } from "~/lib/parallel-lines/ParallelLines.ts";
+import { parallelLines } from "~/lib/parallel-lines/parallel-lines.ts";
 
 const LINE_COLOR = "var(--adacta-color-foreground)";
 const SELECTED_COLOR = "var(--adacta-color-accent)";

@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 
 import { loader } from "~/app/routes/$.tsx";
 import { createMiddlewareArgs } from "~/app/testUtils/createMiddlewareArgs.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 
 describe("$", () => {
 	describe("loader", () => {

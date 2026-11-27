@@ -3,8 +3,8 @@ import { describe, expect, test } from "bun:test";
 import * as usersRoute from "~/app/routes/api.users.ts";
 import { Security } from "~/app/services/Security.ts";
 import { UserManager } from "~/app/services/UserManager.ts";
+import { setupTestRequestScope, signUpTestUser } from "~/app/testUtils/test-environment.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope, signUpTestUser } from "~/app/testUtils/testUtils.ts";
 
 describe("api.users", () => {
 	describe("loader", () => {

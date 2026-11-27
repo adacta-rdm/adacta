@@ -1,6 +1,6 @@
 import { createContext, type RouterContext } from "react-router";
 
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 
 /**
  * The service container for one request. The root middleware sets it before

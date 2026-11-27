@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 
 import * as manufacturerLayout from "~/app/routes/catalog.$manufacturerSlug.tsx";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import { createTestManufacturer, createTestUpload } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 
 describe("catalog.$manufacturerSlug", () => {
 	describe("loader", () => {

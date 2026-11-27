@@ -1,6 +1,6 @@
 import * as inventoryRoute from "~/app/routes/inventory.tsx";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 
 /**
  * Returns the entries that the inventory sidebar lists, in the order of the

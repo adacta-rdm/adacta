@@ -23,8 +23,8 @@ import { BetterAuth } from "~/app/services/BetterAuth.ts";
 import { Security } from "~/app/services/Security.ts";
 import { UserProvisioning } from "~/app/services/UserProvisioning.ts";
 import type { EnvSource } from "~/lib/env/Env.ts";
-import { LOG_LEVEL, Logger } from "~/lib/logger/Logger.ts";
-import { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import { LOG_LEVEL, Logger } from "~/lib/logger/logger.ts";
+import { ServiceContainer } from "~/lib/service-container/service-container.ts";
 
 export { storedFiles } from "~runtime/testEnvironment.ts";
 

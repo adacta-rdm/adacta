@@ -26,7 +26,7 @@ import { ProductSpecification } from "~/drizzle/schema/ProductSpecification.ts";
 import { Rig } from "~/drizzle/schema/Rig.ts";
 import { SampleBatch } from "~/drizzle/schema/SampleBatch.ts";
 import { id53 } from "~/lib/id53/id53.ts";
-import type { ServiceContainer } from "~/lib/service-container/ServiceContainer.ts";
+import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
 import { StorageEngine } from "~/lib/storage-engine/StorageEngine.ts";
 
 const CREATION_TIME = new Date("2026-01-15T12:00:00.000Z");

@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 
 import * as routeModule from "~/app/routes/reset-password.tsx";
+import { setupTestRequestScope } from "~/app/testUtils/test-environment.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope } from "~/app/testUtils/testUtils.ts";
 
 describe("reset-password", () => {
 	describe("loader", () => {

@@ -4,7 +4,7 @@ import { BetterAuth } from "~/app/services/BetterAuth.ts";
 import {
 	setupEmptyTestDatabaseEnvironment,
 	setupTestRequestScope,
-} from "~/app/testUtils/testUtils.ts";
+} from "~/app/testUtils/test-environment.ts";
 import { MissingEnvError } from "~/lib/env/Env.ts";
 
 /**

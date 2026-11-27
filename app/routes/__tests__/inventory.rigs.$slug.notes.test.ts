@@ -5,9 +5,9 @@ import { eq } from "drizzle-orm";
 import * as notesRoute from "~/app/routes/inventory.rigs.$slug.notes.tsx";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
 import { NoteManager } from "~/app/services/NoteManager.ts";
+import { setupTestRequestScope, storedFiles } from "~/app/testUtils/test-environment.ts";
 import { createTestEquipment, createTestNote, createTestRig } from "~/app/testUtils/testRecords.ts";
 import { testRoute } from "~/app/testUtils/testRoute.ts";
-import { setupTestRequestScope, storedFiles } from "~/app/testUtils/testUtils.ts";
 import { OriginalFile } from "~/drizzle/schema/OriginalFile.ts";
 import { Rig } from "~/drizzle/schema/Rig.ts";
 
