@@ -4,8 +4,6 @@ import type { FileProbe } from "~/app/lib/FileProbe.ts";
 import { CsvRecordParser, DatasetCsvError } from "~/app/lib/datasetCsv.ts";
 import { parseDatasetTimestamp } from "~/app/lib/datasetTimestamp.ts";
 
-export { parseDelimitedRows } from "~/app/lib/datasetCsv.ts";
-
 export const SIDECAR_PREVIEW_ROWS = 5;
 export const SIDECAR_READ_LIMIT = 256 * 1024;
 

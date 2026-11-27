@@ -169,14 +169,14 @@ export function SidebarLayout({
 	const rightResizeStartRef = useRef<ResizeStart | null>(null);
 	const layoutRef = useRef<HTMLDivElement>(null);
 
-	useEffect(() => {
+	if (rightState.id !== rightSidebar?.id) {
 		setRightState({
 			id: rightSidebar?.id,
 			open: rightSidebar?.defaultOpen ?? false,
 			width: rightSidebar?.defaultWidth ?? DEFAULT_RIGHT_SIDEBAR_WIDTH,
 		});
 		setShowMobileRightSidebar(false);
-	}, [rightSidebar?.id]);
+	}
 
 	useEffect(() => {
 		const layout = layoutRef.current;

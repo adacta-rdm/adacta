@@ -1,48 +1,49 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
-import ts from "typescript";
-
+import { sourceDirectories } from "../registry.ts";
 import type { SourceFile } from "./SourceFile.ts";
+import { parseSourceFile } from "./parseSourceFile.ts";
 
-// Code outside app/ and lib/ follows no rule of its own, but it counts as a
-// consumer. For example, a seed script may be the only user of a function.
-const sourceDirectories = ["app", "lib", "runtimes", "seed", "scripts", "e2e", "drizzle"];
+const cache = new Map<string, SourceFile[]>();
 
 /**
  * Reads the imports and exports of every source file below the directories
- * without running any code. For example, a tree with 500 files takes about
- * 100 ms. Tests and declaration files are left out.
+ * without running any code. Tests are included. Declaration files
+ * are left out. Every architecture test reads the files through this function.
+ * The directories are the ones that the homes of the registry lie in. Code
+ * outside `app/` counts as a consumer. For example, a seed script may be the
+ * only user of a function.
  */
 export function readSourceGraph(root: string, directories = sourceDirectories): SourceFile[] {
-	const paths = directories.flatMap((directory) => sourcePaths(root, directory));
+	// Bun runs all test files in one process. The tests therefore read the files
+	// once.
+	const key = `${root}\n${directories.join("\n")}`;
+	const cached = cache.get(key);
+	if (cached) return cached;
+
+	const paths = [
+		...sourcePaths(root, "."),
+		...directories.flatMap((directory) => sourcePaths(root, directory, true)),
+	];
 	const known = new Set(paths);
 
-	return paths.map((path) => readSourceFile(root, path, known));
+	const files = paths.map((path) =>
+		parseSourceFile(path, readFileSync(join(root, path), "utf8"), (specifier) =>
+			resolveImport(root, path, specifier, known),
+		),
+	);
+	cache.set(key, files);
+
+	return files;
 }
 
-function sourcePaths(root: string, directory: string) {
-	return readdirSync(join(root, directory), { recursive: true, encoding: "utf8" })
+// The files directly in the root directory are the configuration of tools such
+// as Vite. They load code from `lib/` and `scripts/`, so they count too.
+function sourcePaths(root: string, directory: string, recursive = false) {
+	return readdirSync(join(root, directory), { recursive, encoding: "utf8" })
 		.filter((file) => /\.tsx?$/.test(file) && !file.endsWith(".d.ts"))
-		.filter((file) => !/(^|\/)__tests__\//.test(file) && !/\.test\.tsx?$/.test(file))
-		.map((file) => join(directory, file));
-}
-
-function readSourceFile(root: string, path: string, known: Set<string>): SourceFile {
-	const source = readFileSync(join(root, path), "utf8");
-	const loader = path.endsWith("x") ? "tsx" : "ts";
-
-	// Bun drops type-only imports from its scan. preProcessFile keeps them.
-	const { exports: valueExports } = new Bun.Transpiler({ loader }).scan(source);
-	const specifiers = ts.preProcessFile(source, true, true).importedFiles;
-
-	const imports = specifiers.flatMap(({ fileName }) => {
-		const target = resolveImport(root, path, fileName, known);
-
-		return target ? [target] : [];
-	});
-
-	return { path, valueExports, imports: [...new Set(imports)] };
+		.map((file) => (directory === "." ? file : join(directory, file)));
 }
 
 /**

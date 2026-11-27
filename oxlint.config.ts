@@ -1,13 +1,16 @@
 import { defineConfig } from "oxlint";
 
-export default defineConfig({
+import { withSwitchedOffRules } from "./arch/switched-off.ts";
+
+const config = defineConfig({
 	options: {
 		typeAware: true,
 	},
-	plugins: ["eslint", "typescript", "unicorn", "node", "import", "jsdoc", "react", "react-perf"],
 
-	// The rules of this codebase. See arch/lint/README.md.
-	jsPlugins: ["./arch/lint/adacta.ts"],
+	// A rule is an error or it is off. Without this line, oxlint warns on the
+	// correctness rules.
+	categories: { correctness: "error" },
+	plugins: ["eslint", "typescript", "unicorn", "node", "import", "jsdoc", "react", "react-perf"],
 
 	ignorePatterns: [
 		"node_modules",
@@ -16,14 +19,26 @@ export default defineConfig({
 		"vendor",
 
 		// ".*" skips dot files and dot directories, for example .env. A negation
-		// keeps a dot directory that holds code. For example, app/.server holds
-		// the modules that only run on the server.
+		// keeps a dot directory that holds code. For example, .github holds
+		// the workflows.
 		".*",
 		"!.github",
-		"!app/.server",
 	],
 	rules: {
+		"react/set-state-in-effect": "error",
+		"react/refs": "error",
+		"react-hooks/exhaustive-deps": "error",
+		"react/no-children-prop": "error",
+		"typescript/no-base-to-string": "error",
+		"typescript/require-array-sort-compare": "error",
+		"typescript/unbound-method": "error",
+		"typescript/restrict-template-expressions": "error",
+
 		"import/no-duplicates": ["error", { preferInline: true }],
+
+		// Files that import each other cannot be understood or tested alone. This
+		// holds for every file, tests included.
+		"import/no-cycle": "error",
 
 		// This rule is type-aware. It catches a deprecated method on a third-party object,
 		// for example Database.exec in bun:sqlite.
@@ -32,6 +47,7 @@ export default defineConfig({
 		// A promise that nobody awaits passes the type check. This rule reports it.
 		// For example, a database query without await.
 		"typescript/no-floating-promises": "error",
+		"max-lines-per-function": ["error", { max: 200, skipBlankLines: true, skipComments: true }],
 
 		// Ignore names starting with an underscore. This is the common way to mark
 		// a parameter or variable as intentionally unused.
@@ -46,96 +62,46 @@ export default defineConfig({
 
 	overrides: [
 		{
-			// In Bun 1.4, a matcher after .rejects or .resolves waits for the promise
-			// itself and returns nothing. The tests still await it, because Bun plans
-			// to return a promise instead (oven-sh/bun pull request 33289). Until a
-			// release does so, this rule reports each of those awaits. Remove this
-			// override after that release.
+			// Bun currently returns nothing from an awaited resolves/rejects matcher.
+			// Keep the await because Bun plans to return a promise (oven-sh/bun#33289).
 			files: ["**/*.test.ts", "**/*.test.tsx"],
-			rules: {
-				"typescript/await-thenable": "off",
-			},
+			rules: { "typescript/await-thenable": "off" },
 		},
 		{
-			// The rules of CONVENTIONS.md. Each rule is a warning until the code
-			// follows it. It then becomes an error.
+			// A default export makes a file a route. In app/ and drizzle/, a default
+			// export outside app/routes/ is therefore a placement finding. These
+			// directories are outside placement, so lint reports it there.
+			files: ["app/catalyst-ui/**", "lib/**"],
+			rules: { "import/no-default-export": "error" },
+		},
+		{
+			// A function has a complexity of at most 20 and nests blocks at most 4 deep.
 			files: ["app/**", "lib/**"],
 			rules: {
-				"adacta/export-names-file": "warn",
-				"adacta/no-re-export": "warn",
-				"adacta/one-export": "warn",
-				"import/no-default-export": "warn",
-				"max-lines": ["warn", { max: 300, skipBlankLines: true, skipComments: true }],
+				complexity: ["error", { max: 20 }],
+				"max-depth": ["error", { max: 4 }],
+				"max-lines": ["error", { max: 300, skipBlankLines: true, skipComments: true }],
 			},
 		},
 		{
-			// A file in a library may have several exports. It then names a topic.
-			files: ["app/lib/**", "lib/**"],
-			rules: {
-				"adacta/no-single-export": "warn",
-				"adacta/one-export": "off",
-				"adacta/topic-file-name": "warn",
-			},
+			files: ["app/testUtils/**"],
+			rules: { "max-lines": "off" },
 		},
 		{
-			// no-single-export reports a single export directly in a library directory.
-			files: ["app/lib/*", "lib/*"],
+			// Tests grow with the behavior they cover and may export fixtures.
+			files: ["**/__tests__/**", "**/*.test.{ts,tsx}", "**/*.e2e.{ts,tsx}"],
 			rules: {
-				"adacta/export-names-file": "off",
-			},
-		},
-		{
-			// A directory is the topic. Each of its files may hold one function.
-			files: ["app/lib/*/**", "lib/*/**"],
-			rules: {
-				"adacta/no-single-export": "off",
-			},
-		},
-		{
-			// A declaration file describes a module that has several exports.
-			files: ["**/*.d.ts"],
-			rules: {
-				"adacta/export-names-file": "off",
-				"adacta/no-single-export": "off",
-				"adacta/one-export": "off",
-				"adacta/topic-file-name": "off",
 				"import/no-default-export": "off",
-			},
-		},
-		{
-			// A route module exports what React Router asks for.
-			// arch/route-modules.arch.test.ts checks these exports. The server
-			// entry exports a default renderer and handleError for the same reason.
-			files: ["app/entry.server.tsx", "app/root.tsx", "app/routes.ts", "app/routes/*"],
-			rules: {
-				"adacta/export-names-file": "off",
-
-				// For example, a route passes on a shared ErrorBoundary under the
-				// name that React Router requires.
-				"adacta/no-re-export": "off",
-				"adacta/one-export": "off",
-				"import/no-default-export": "off",
-			},
-		},
-		{
-			// Test code is exempt. A test file grows with the cases that it tests.
-			files: [
-				"**/__tests__/**",
-				"**/*.test.ts",
-				"**/*.test.tsx",
-				"**/*.e2e.ts",
-				"app/testUtils/**",
-				"e2e/**",
-			],
-			rules: {
-				"adacta/export-names-file": "off",
-				"adacta/no-re-export": "off",
-				"adacta/no-single-export": "off",
-				"adacta/one-export": "off",
-				"adacta/topic-file-name": "off",
-				"import/no-default-export": "off",
+				"max-lines-per-function": "off",
 				"max-lines": "off",
 			},
 		},
+		{
+			files: ["**/*.d.ts"],
+			rules: { "import/no-default-export": "off" },
+		},
 	],
 });
+
+// arch/switched-off.ts lists the rules that are off until the code follows them.
+export default withSwitchedOffRules(config);

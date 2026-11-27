@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
 import { eq } from "drizzle-orm";
+import { storedFiles } from "~runtime/testEnvironment.ts";
 
 import * as batchRoute from "~/app/routes/samples.$batchSlug._index.tsx";
 import { ApplicationDatabase } from "~/app/services/ApplicationDatabase.ts";
@@ -11,7 +12,6 @@ import { UserManager } from "~/app/services/UserManager.ts";
 import {
 	setupTestRequestScope,
 	signUpTestUser,
-	storedFiles,
 	captureTestLogs,
 } from "~/app/testUtils/test-environment.ts";
 import { createTestBatch, createTestSample, createTestNote } from "~/app/testUtils/testRecords.ts";

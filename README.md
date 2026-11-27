@@ -51,6 +51,7 @@ bun run dev
 | `bun run test:e2e:ui`         | Open the interactive Playwright test runner                           |
 | `bun run typecheck`           | Generate route types and runtime validators, then run `tsc`           |
 | `bun run lint`                | Run oxlint                                                            |
+| `bun run arch:off`            | Show the findings of the checks that are switched off                 |
 | `bun run format`              | Format with oxfmt                                                     |
 | `bun run format:check`        | Report formatting problems without changing files                     |
 

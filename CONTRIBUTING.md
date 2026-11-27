@@ -13,8 +13,8 @@ Read the document that matches the change:
 - Decisions that are difficult to change: [docs/adr/](docs/adr/).
 - New, moved, or renamed code files: [architecture tests](arch/README.md).
 
-The architecture tests and oxlint report findings. Fix the findings on the
-lines that you change.
+The architecture tests and oxlint must pass. The checks that are switched off
+are listed in [arch/README.md](arch/README.md#switched-off-checks).
 
 ## Tools
 

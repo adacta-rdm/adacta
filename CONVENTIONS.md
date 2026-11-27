@@ -151,8 +151,7 @@ then. The page therefore reads no list that nobody opens.
 
 ## Recommendations
 
-The following are suggestions for a developer to weigh. A check reports them
-without failing.
+The following are suggestions for a developer to weigh. No check reports them.
 
 - Entries of a directory that share a first word belong in a directory with that
   name. For example, the `PID*` files in `app/components/` belong in

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { connectionDrawing } from "~/app/components/PIDEditor.tsx";
+import { connectionDrawing } from "~/app/components/PIDEditorConnections.tsx";
 import { getPIDAnchorAlignment, type PIDHelperAnchor } from "~/app/components/PIDHelperLines.tsx";
 
 describe("P&ID connection drawing", () => {

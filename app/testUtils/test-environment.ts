@@ -26,8 +26,6 @@ import type { EnvSource } from "~/lib/env/Env.ts";
 import { LOG_LEVEL, Logger } from "~/lib/logger/logger.ts";
 import { ServiceContainer } from "~/lib/service-container/service-container.ts";
 
-export { storedFiles } from "~runtime/testEnvironment.ts";
-
 export const TEST_USER = {
 	name: "Test User",
 	email: "test.user@example.com",

@@ -157,7 +157,6 @@ const junctionPorts = [
 
 const nodeTypes = { "pid-symbol": PIDSymbolNode };
 
-export { connectionDrawing } from "~/app/components/PIDEditorConnections.tsx";
 const edgeTypes = { "pid-connection": PIDConnection };
 const PID_NUDGE_STEP = PID_GRID_SIZE;
 const PID_LARGE_NUDGE_STEP = PID_GRID_SIZE * 5;
