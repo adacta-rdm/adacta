@@ -25,6 +25,9 @@ for each source file:
   `internal/` helpers. The type of a kind is in `file-kind.ts`.
 - A helper is placed in one pass, not by rounds. See
   [placement/](placement/README.md).
+- Import code from where it is located, also from an `internal/` directory. A
+  placement finding then names where the file belongs. Move it there. Do not
+  copy code to avoid a move.
 - A file of a layer imports only the layers that its class names.
 - A directory holds at most 20 source files.
 - Entry points are the files that the framework or a tool loads, so that no
