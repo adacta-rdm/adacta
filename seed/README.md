@@ -1,7 +1,7 @@
 # Seed presets
 
-`bun run seed:load [preset]` deletes the local data and loads one directory
-under `presets/`. The default preset is `demo`. The users come from `users/`.
+`bun run seed:load <preset>` deletes the local data and loads one directory
+under `presets/`. The users come from `users/`.
 The development user is the creator of the seeded catalog records and images.
 
 ## Inventory

@@ -6,7 +6,7 @@ import { Security } from "~/app/services/Security.ts";
  */
 import { UserProvisioning } from "~/app/services/UserProvisioning.ts";
 import type { ServiceContainer } from "~/lib/service-container/service-container.ts";
-import { jsonFiles, keyOf, readJson, seedPath, subdirs } from "~/seed/files.ts";
+import { availablePresets, jsonFiles, keyOf, readJson, seedPath } from "~/seed/files.ts";
 import { seedCatalog } from "~/seed/seedCatalog.ts";
 import { seedInventory } from "~/seed/seedInventory.ts";
 import { seedPID } from "~/seed/seedPID.ts";
@@ -44,7 +44,7 @@ type SeedPreset = {
  * Setup calls this before deleting the current database.
  */
 export function assertPresetExists(preset: string): void {
-	const available = subdirs(seedPath("presets"));
+	const available = availablePresets();
 
 	if (!available.includes(preset)) {
 		throw new Error(`Unknown preset "${preset}". Available presets: ${available.join(", ")}.`);
@@ -54,7 +54,7 @@ export function assertPresetExists(preset: string): void {
 /**
  * Write the selected preset and every seed user into the application database.
  */
-export async function seedDatabase(container: ServiceContainer, preset = "demo"): Promise<void> {
+export async function seedDatabase(container: ServiceContainer, preset: string): Promise<void> {
 	assertPresetExists(preset);
 	const { name } = readJson<SeedPreset>(seedPath("presets", preset, "preset.json"));
 	const userIds = await seedUsers(container);

@@ -9,7 +9,7 @@ baseline in `migrations/`, and the drizzle-kit configuration.
 - There is only one migration, the baseline. Do not add incremental
   migrations. Do not edit the generated SQL or the snapshot.
 - After a schema change, run `bun run migrations:baseline`, then
-  `bun run format`, then `bun run seed:load`.
+  `bun run format`, then `bun run seed:load demo`.
 - The baseline always uses the directory `19861014000000_baseline` and the same
   snapshot identifier. Git therefore shows only the schema changes.
 - A new `NOT NULL` column needs no default and no backfill. `seed:load` deletes

@@ -18,7 +18,7 @@ documentation.
 ```bash
 bun install
 bun run init:dev
-bun run seed:load
+bun run seed:load demo
 bun run dev
 ```
 
@@ -27,9 +27,10 @@ bun run dev
 - Open <http://localhost:5173>. The development server signs in the user
   `dev@adacta.test`, an administrator. If `.env` does not set
   `ADACTA_DEV_USER`, sign in with the password `password`.
-- `seed:load` deletes the local data and loads the `demo` preset. To load
-  `pilot`, run `bun run seed:load pilot`. Use it when the local data is in an
-  unclear state. It stops with an error when `NODE_ENV` is `production`.
+- `seed:load <preset>` deletes the local data and loads the named preset.
+  For example, run `bun run seed:load demo`. Use it when the local data is in
+  an unclear state. It stops with an error when `NODE_ENV` is `production`.
+  See [seed/README.md](seed/README.md).
 - `bun run dev` and `bun run start` apply pending migrations before the server
   starts. For schema changes, see [drizzle/README.md](drizzle/README.md).
 
@@ -44,7 +45,7 @@ bun run dev
 | `bun run start`               | Migrate, then serve a build                                           |
 | `bun run migrations:baseline` | Rebuild the migration baseline from the schema                        |
 | `bun run migrations:apply`    | Apply pending SQL migrations                                          |
-| `bun run seed:load [preset]`  | Delete the local data and load a preset, defaulting to `demo`         |
+| `bun run seed:load <preset>`  | Delete the local data and load the named preset                       |
 | `bun run precommit`           | Type check, lint, format, then run the tests. Repairs what it can     |
 | `bun run test`                | Run the tests, including the architecture tests                       |
 | `bun run test:e2e`            | Run the browser tests. See [e2e/README.md](e2e/README.md)             |

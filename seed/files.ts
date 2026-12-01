@@ -46,6 +46,13 @@ export function subdirs(directory: string): string[] {
 }
 
 /**
+ * The names of the presets that can be loaded.
+ */
+export function availablePresets(): string[] {
+	return subdirs(seedPath("presets"));
+}
+
+/**
  * Every JSON file in a directory, as full paths in name order.
  *
  * A missing directory holds no files. A preset that seeds no samples

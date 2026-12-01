@@ -47,9 +47,9 @@ export type Cli = {
 	usersAdmin(args: string[]): Promise<void>;
 	/**
 	 * Deletes the data of the development environment, applies the
-	 * migrations, and loads a preset, defaulting to demo.
+	 * migrations, and loads the named preset.
 	 */
-	seedLoad(preset: string | undefined): Promise<void>;
+	seedLoad(preset: string): Promise<void>;
 
 	/**
 	 * Applies pending migrations and keeps the data.

@@ -14,6 +14,7 @@ import { cli } from "~runtime/cli.ts";
 import { fail } from "~/scripts/helpers/fail.ts";
 import { initDev } from "~/scripts/helpers/initDev.ts";
 import { rebuildBaseline } from "~/scripts/helpers/rebuildBaseline.ts";
+import { availablePresets } from "~/seed/files.ts";
 import { assertPresetExists } from "~/seed/seed.ts";
 
 const [command, ...args] = process.argv.slice(2);
@@ -24,7 +25,9 @@ switch (command) {
 		if (import.meta.env.NODE_ENV === "production") fail("Refusing production environment.");
 		if (!initDev(process.cwd())) fail("Refusing to overwrite existing .env.");
 
-		console.log("Created .env for local development. Run bun run seed:load, then bun run dev.");
+		console.log(
+			"Created .env for local development. Run bun run seed:load demo, then bun run dev.",
+		);
 		break;
 
 	case "users:admin":
@@ -33,8 +36,11 @@ switch (command) {
 	case "seed:load": {
 		const [preset, ...extra] = args;
 		if (extra.length > 0) fail("seed:load accepts one preset name.");
+		if (preset === undefined) {
+			fail(`seed:load needs a preset name. Available presets: ${availablePresets().join(", ")}.`);
+		}
 		if (import.meta.env.NODE_ENV === "production") fail("Refusing production environment.");
-		assertPresetExists(preset ?? "demo");
+		assertPresetExists(preset);
 
 		await cli.seedLoad(preset);
 		break;

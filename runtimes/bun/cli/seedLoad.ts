@@ -8,7 +8,7 @@ import { seedDatabase } from "~/seed/seed.ts";
  * Deletes the SQLite database and the stored files, applies the migrations,
  * and loads one preset through the same services as the app.
  */
-export async function seedLoad(preset: string | undefined): Promise<void> {
+export async function seedLoad(preset: string): Promise<void> {
 	deleteLocalData(new Env());
 	await migrationsApply();
 
