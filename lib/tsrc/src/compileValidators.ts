@@ -109,25 +109,6 @@ export function compileValidators(
 	return [...modules.values()];
 
 	/**
-	 * Returns the module path that declares a named interface or type alias.
-	 *
-	 * Library types declared in `.d.ts` files resolve to a mirrored path under the
-	 * output tree, such as `node_modules/type-fest/source/basic`, so their
-	 * validators are emitted in the corresponding generated module.
-	 */
-	function modulePathOfType(type: ts.Type): ModulePath | undefined {
-		const symbol = type.aliasSymbol ?? type.getSymbol();
-		const declaration = symbol
-			?.getDeclarations()
-			?.find(
-				(declaration) =>
-					ts.isInterfaceDeclaration(declaration) || ts.isTypeAliasDeclaration(declaration),
-			);
-
-		return declaration && paths.modulePath(declaration.getSourceFile());
-	}
-
-	/**
 	 * Returns the one generated module for a source module path.
 	 *
 	 * Both requested roots and discovered helper validators use this, so
@@ -142,69 +123,6 @@ export function compileValidators(
 		}
 
 		return module;
-	}
-
-	/**
-	 * Creates imports from validator calls that will actually be rendered.
-	 *
-	 * The top expression of a validator points back to that same validator. For
-	 * example, `validateObjectType.expression.validator` is
-	 * `validateObjectType`. Its body must render the object checks, not call
-	 * itself recursively, so the root loop passes `inline = true` for that first
-	 * expression. Recursive calls use the default `false`, because nested
-	 * expressions with a validator render as calls.
-	 *
-	 * When a nested expression delegates to another validator, traversal stops
-	 * there. Any calls inside that expression belong to the called validator's
-	 * body and are linked when that function is visited separately.
-	 *
-	 * @param inline - Ignore the current expression's validator and inspect its
-	 * checks. This is true only for a validator function's top expression.
-	 */
-	function linkExpression(
-		module: ValidatorModule,
-		expression: ValidationExpression,
-		inline = false,
-	): void {
-		const called = expression.validator;
-
-		if (called && !inline) {
-			module.importValidator(called);
-
-			// The called validator links its own children when its body is visited.
-			return;
-		}
-
-		// No validator call replaces this expression, so inspect its children.
-		switch (expression.kind) {
-			case "and":
-			case "or":
-				for (const child of expression.expressions) linkExpression(module, child);
-				return;
-
-			case "array":
-				linkExpression(module, expression.element);
-				return;
-
-			case "tuple":
-				for (const element of expression.elements) {
-					linkExpression(module, element.expression);
-				}
-				return;
-
-			case "object":
-				if (expression.stringIndex) linkExpression(module, expression.stringIndex);
-				for (const property of expression.properties) {
-					linkExpression(module, property.expression);
-				}
-				return;
-
-			case "accept":
-			case "reject":
-			case "typeof":
-			case "literal":
-				return;
-		}
 	}
 
 	function expression(type: ts.Type): ValidationExpression {
@@ -265,7 +183,7 @@ export function compileValidators(
 		const name = target.name ?? namedTypeName(type);
 		if (!name) return;
 
-		const modulePath = modulePathOfType(type);
+		const modulePath = modulePathOfType(type, paths);
 		if (!modulePath) return;
 
 		target.name = name;
@@ -478,6 +396,78 @@ export function compileValidators(
 				};
 			}),
 		};
+	}
+}
+
+/**
+ * Returns the module path that declares a named interface or type alias.
+ *
+ * Library types declared in `.d.ts` files resolve to a mirrored path under the
+ * output tree, so their validators are emitted in the corresponding module.
+ */
+function modulePathOfType(type: ts.Type, paths: ProjectPaths): ModulePath | undefined {
+	const symbol = type.aliasSymbol ?? type.getSymbol();
+	const declaration = symbol
+		?.getDeclarations()
+		?.find(
+			(declaration) =>
+				ts.isInterfaceDeclaration(declaration) || ts.isTypeAliasDeclaration(declaration),
+		);
+
+	return declaration && paths.modulePath(declaration.getSourceFile());
+}
+
+/**
+ * Creates imports from validator calls that will actually be rendered.
+ *
+ * The top expression of a validator points back to that same validator. Its
+ * body must render the checks, so the caller passes `inline = true` for that
+ * expression. Nested expressions use the default `false` and render calls.
+ * Traversal stops at a validator call because that validator links its own body.
+ *
+ * @param inline - Inspect this expression's checks instead of linking its
+ * validator. This is true only for a validator function's top expression.
+ */
+function linkExpression(
+	module: ValidatorModule,
+	expression: ValidationExpression,
+	inline = false,
+): void {
+	const called = expression.validator;
+
+	if (called && !inline) {
+		module.importValidator(called);
+		return;
+	}
+
+	switch (expression.kind) {
+		case "and":
+		case "or":
+			for (const child of expression.expressions) linkExpression(module, child);
+			return;
+
+		case "array":
+			linkExpression(module, expression.element);
+			return;
+
+		case "tuple":
+			for (const element of expression.elements) {
+				linkExpression(module, element.expression);
+			}
+			return;
+
+		case "object":
+			if (expression.stringIndex) linkExpression(module, expression.stringIndex);
+			for (const property of expression.properties) {
+				linkExpression(module, property.expression);
+			}
+			return;
+
+		case "accept":
+		case "reject":
+		case "typeof":
+		case "literal":
+			return;
 	}
 }
 

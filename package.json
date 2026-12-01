@@ -7,7 +7,7 @@
 	"repository": "git@github.com:omegadot-software/adacta.git",
 	"tsrc": {
 		"ignore": [
-			"lib/tsrc/__tests__"
+			"lib/tsrc/src/__tests__"
 		]
 	},
 	"scripts": {

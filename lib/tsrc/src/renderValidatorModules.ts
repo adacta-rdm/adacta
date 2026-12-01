@@ -12,12 +12,12 @@ import { dirname, relative } from "node:path/posix";
 
 import type {
 	RootValidator,
-	ValidatorFunction,
 	ValidatorImport,
 	ValidatorModule,
 } from "~/lib/tsrc/src/ValidatorModule";
 import type { OutputFile } from "~/lib/tsrc/types/OutputFile";
 import type {
+	ValidatorFunction,
 	ObjectExpression,
 	TupleExpression,
 	ValidationExpression,

@@ -5,7 +5,7 @@ import { subjectOf } from "./subjectOf.ts";
 /**
  * Returns a message for each test in `app/` or `lib/` without a file that it
  * tests. A helper or a fixture in `__tests__/` is no test. For example,
- * `lib/tsrc/__tests__/fixtures/types.ts`. A file that ends in `.spec.ts` is a
+ * `lib/tsrc/src/__tests__/fixtures/types.ts`. A file that ends in `.spec.ts` is a
  * test with the wrong suffix.
  */
 export function findOrphanTests(files: SourceFile[]): string[] {

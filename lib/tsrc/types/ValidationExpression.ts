@@ -1,4 +1,4 @@
-import type { ValidatorFunction } from "~/lib/tsrc/src/ValidatorModule";
+import type { ModulePath } from "~/lib/tsrc/types/ModulePath";
 
 /**
  * A value-independent runtime validation expression.
@@ -135,4 +135,15 @@ export interface PropertyExpression extends NamedExpression {
 	readonly name: string;
 
 	readonly optional: boolean;
+}
+
+/**
+ * Describes a generated function without depending on the module builder.
+ * Renderers need only the path of the module that defines it.
+ */
+export interface ValidatorFunction {
+	readonly module: { readonly modulePath: ModulePath };
+	readonly name: string;
+	exported: boolean;
+	readonly expression: ValidationExpression;
 }

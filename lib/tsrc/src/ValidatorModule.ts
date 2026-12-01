@@ -1,5 +1,8 @@
 import type { ModulePath } from "~/lib/tsrc/types/ModulePath";
-import type { ValidationExpression } from "~/lib/tsrc/types/ValidationExpression";
+import type {
+	ValidationExpression,
+	ValidatorFunction,
+} from "~/lib/tsrc/types/ValidationExpression";
 
 /**
  * Describes the imports and validator functions generated for one module.
@@ -141,14 +144,4 @@ export interface ValidatorImport {
 
 	/** Set only when the local name differs from the function's exported name. */
 	readonly localName?: string;
-}
-
-/**
- * Describes one generated validator function and its validation body.
- */
-export interface ValidatorFunction {
-	readonly module: ValidatorModule;
-	readonly name: string;
-	exported: boolean;
-	readonly expression: ValidationExpression;
 }

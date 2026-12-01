@@ -13,15 +13,18 @@ import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 
-import { getSimpleTypeDeclaration, simpleTypesProgram } from "~/lib/tsrc/__tests__/test-helpers";
 import { ValidatorModule } from "~/lib/tsrc/src/ValidatorModule";
+import {
+	getSimpleTypeDeclaration,
+	simpleTypesProgram,
+} from "~/lib/tsrc/src/__tests__/test-helpers";
 import { compileValidators } from "~/lib/tsrc/src/compileValidators";
 import { renderValidatorModules } from "~/lib/tsrc/src/renderValidatorModules";
 
 const execFileAsync = promisify(execFile);
 
 /** Project-relative path of the fixture module that declares the test types. */
-const simpleTypesModule = "lib/tsrc/__tests__/simpleTypes.js";
+const simpleTypesModule = "lib/tsrc/src/__tests__/simpleTypes.js";
 
 describe("renderValidatorModules", () => {
 	describe("renders each type kind", () => {
