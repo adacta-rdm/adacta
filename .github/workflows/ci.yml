@@ -2,8 +2,7 @@ name: CI
 
 on:
   push:
-    # Only branches without a slash. Build artifact branches are skipped.
-    branches: "*"
+    branches: "**"
   pull_request:
 
 jobs:
