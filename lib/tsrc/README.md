@@ -1,8 +1,8 @@
 # TSRC
 
 TSRC makes runtime validators from TypeScript declarations. The TypeScript
-declaration is the only definition of the data. There is no separate schema,
-and the validators have no runtime dependencies.
+declaration is the only definition of the data. There is no separate schema, and
+the validators have no runtime dependencies.
 
 ## Usage
 
@@ -41,8 +41,8 @@ bun run build:tsrc
 ```
 
 - TSRC makes only the validators that the code imports. Add the import first.
-- The narrowed type is `Jsonify<T>` from `type-fest`, the serialized form of
-  the source type.
+- The narrowed type is `Jsonify<T>` from `type-fest`, the serialized form of the
+  source type.
 
 ## Configuration
 
@@ -78,5 +78,5 @@ TSRC checks the structure of JSON data.
 - Not supported, because JSON cannot hold them: `bigint`, `symbol`, functions,
   `Date`, `Map`, `Set`, `WeakMap`, `WeakSet`, `RegExp`, `Promise`,
   `ArrayBuffer`, and `DataView`. Generation stops if a validator needs one.
-- A root validator must be an exported, top-level, named, non-generic
-  interface, type alias, or enum. TSRC does not follow re-exports.
+- A root validator must be an exported, top-level, named, non-generic interface,
+  type alias, or enum. TSRC does not follow re-exports.

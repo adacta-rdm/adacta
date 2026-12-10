@@ -21,11 +21,10 @@ with Markdoc at build time, the same parser that renders the pages:
   and the page therefore always show the same title.
 - `virtual:docs-search-index` has a FlexSearch index with one entry for each
   page and one for each `##` section. Each entry links to an anchor that the
-  page really renders, for example `/docs/inventory#add-equipment`. The browser only
-  loads the index and runs the query, so search needs no server.
+  page really renders, for example `/docs/inventory#add-equipment`. The browser
+  only loads the index and runs the query, so search needs no server.
 
 In development, a change to a Markdown file rebuilds both modules.
 
-The Introduction is at `/docs`. All other pages are at `/docs/<slug>`.
-`docHref` in `buildNavigation.ts` holds this rule for the sidebar and the
-search index.
+The Introduction is at `/docs`. All other pages are at `/docs/<slug>`. `docHref`
+in `buildNavigation.ts` holds this rule for the sidebar and the search index.

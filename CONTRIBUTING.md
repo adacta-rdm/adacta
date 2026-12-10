@@ -52,8 +52,8 @@ Use Bun. Do not use npm. Run `bun run precommit` before you commit.
 
 The types of tests:
 
-- Unit tests call a pure function in `lib/` or `app/lib/` directly. They need
-  no database and no services.
+- Unit tests call a pure function in `lib/` or `app/lib/` directly. They need no
+  database and no services.
 - Component tests render a component with `renderToStaticMarkup` and check the
   HTML. The test gives the component its props.
 - Service and request tests get their services from a setup routine. See

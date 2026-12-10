@@ -3,6 +3,15 @@ import { defineConfig } from "oxfmt";
 export default defineConfig({
 	useTabs: true,
 	printWidth: 100,
+	overrides: [
+		{
+			files: ["**/*.md"],
+			options: {
+				printWidth: 80,
+				proseWrap: "always",
+			},
+		},
+	],
 	sortPackageJson: false,
 	sortImports: {
 		ignoreCase: false,

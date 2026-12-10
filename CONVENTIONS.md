@@ -11,9 +11,9 @@ The rules apply to `app/` and `lib/`. Test files are exempt.
 
 ### No import cycles
 
-For example, `a.ts` imports a function from `b.ts`, and `b.ts` imports a type from
-`a.ts`. These two files form a cycle. A cycle means that neither file can be
-understood or tested alone.
+For example, `a.ts` imports a function from `b.ts`, and `b.ts` imports a type
+from `a.ts`. These two files form a cycle. A cycle means that neither file can
+be understood or tested alone.
 
 Remedy: Merge the files, or move the shared code to a third file.
 
@@ -24,10 +24,10 @@ imports `dataset/`. No single file reaches itself in that case.
 ### Layers
 
 Every directory directly under `app/` names a layer. None names a feature,
-because a helper shared by two features would have no obvious home. `lib/`
-knows nothing about Adacta. Each of its direct children has the boundaries of a
-standalone project. `app/lib/` knows the domain, for example the `#01`
-labelling of samples.
+because a helper shared by two features would have no obvious home. `lib/` knows
+nothing about Adacta. Each of its direct children has the boundaries of a
+standalone project. `app/lib/` knows the domain, for example the `#01` labelling
+of samples.
 
 A file imports only what its layer may know.
 
@@ -39,8 +39,8 @@ A file imports only what its layer may know.
 | `app/components/` | `app/components/`, `app/lib/`, `lib/` |
 | `app/routes/`     | all of `app/`, `lib/`                 |
 
-Remedy: Pass the value in as an argument, move the shared code down one layer, or move
-the file to the layer that it needs.
+Remedy: Pass the value in as an argument, move the shared code down one layer,
+or move the file to the layer that it needs.
 
 ### Private files
 
@@ -87,8 +87,8 @@ The default export of a route is named for its file. Join the segments in
 PascalCase after dropping the `$` of a parameter, the leading `_` of `_index`
 and of a pathless layout, the trailing `_` that opts out of the parent layout,
 and the brackets around an escaped literal. For example,
-`samples.$batchSlug_.edit.tsx` exports `SamplesBatchSlugEdit`. Add no `Route`
-or `Page` suffix.
+`samples.$batchSlug_.edit.tsx` exports `SamplesBatchSlugEdit`. Add no `Route` or
+`Page` suffix.
 
 ### Length
 
@@ -100,9 +100,9 @@ Move a part that has its own topic to another file. A helper moves to
 
 ### Managers
 
-A service that owns the writes of a domain area is named after the area with
-the suffix `Manager`. For example, `NoteManager` adds, edits, and archives
-notes. Other services, such as `EmailSender`, provide infrastructure.
+A service that owns the writes of a domain area is named after the area with the
+suffix `Manager`. For example, `NoteManager` adds, edits, and archives notes.
+Other services, such as `EmailSender`, provide infrastructure.
 
 Rows that are written together in one batch belong to one manager. For example,
 a note is written as a `Note` row and one `NoteAttachment` row for each file.
@@ -118,14 +118,14 @@ because the file name is the URL.
 
 A route reads the database with its own queries. A query selects only the
 columns the page shows, in the shape the component reads. Joins, filters, and
-limits run in SQL. For example, the name of a record's creator comes from a
-join on `User`. A query moves out of the route when a second route needs it. It
-then moves to a file with a natural place in the repository, for example a view
-in `drizzle/schema/`. Such a file does not go in `app/services/`.
+limits run in SQL. For example, the name of a record's creator comes from a join
+on `User`. A query moves out of the route when a second route needs it. It then
+moves to a file with a natural place in the repository, for example a view in
+`drizzle/schema/`. Such a file does not go in `app/services/`.
 
-Components under `app/components/` receive data and request state through
-props. They do not access databases, service containers, route parameters, or
-request contexts, and they do not export loaders or actions.
+Components under `app/components/` receive data and request state through props.
+They do not access databases, service containers, route parameters, or request
+contexts, and they do not export loaders or actions.
 
 One exception applies to the options of a form field. A component loads them
 from a resource route when the user first focuses the field, and the loader of
@@ -146,8 +146,8 @@ then. The page therefore reads no list that nobody opens.
    `app/lib/pid/`. A pure function moves from a directory in `app/components/`
    to a topic in `app/lib/`. A function with JSX moves to `app/components/`.
 4. A function moves to `lib/` when it no longer names anything from the
-   laboratory. For example, `slugify` turns any text into a URL segment.
-   It is therefore a candidate for `lib/`.
+   laboratory. For example, `slugify` turns any text into a URL segment. It is
+   therefore a candidate for `lib/`.
 
 ## Recommendations
 

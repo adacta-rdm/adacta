@@ -6,8 +6,8 @@ baseline in `migrations/`, and the drizzle-kit configuration.
 ## Schema changes
 
 - All tables are in one SQLite database with one migration history.
-- There is only one migration, the baseline. Do not add incremental
-  migrations. Do not edit the generated SQL or the snapshot.
+- There is only one migration, the baseline. Do not add incremental migrations.
+  Do not edit the generated SQL or the snapshot.
 - After a schema change, run `bun run migrations:baseline`, then
   `bun run format`, then `bun run seed:load demo`.
 - The baseline always uses the directory `19861014000000_baseline` and the same
@@ -31,20 +31,19 @@ baseline in `migrations/`, and the drizzle-kit configuration.
 
 ## Archive checks
 
-- Routes check the archive state before they save diagrams, notes, or
-  datasets.
+- Routes check the archive state before they save diagrams, notes, or datasets.
 - Archive and restore updates contain their conditions in the same SQL
   statement. For example, equipment in an active rig cannot be archived.
-- A request can archive an item after another request checked it. The other
-  save then completes. We accept this race.
-- Related writes use one atomic batch. If one statement fails, the full batch
-  is rolled back.
+- A request can archive an item after another request checked it. The other save
+  then completes. We accept this race.
+- Related writes use one atomic batch. If one statement fails, the full batch is
+  rolled back.
 
 ## PROV labels
 
-Some table comments end with a line such as `PROV: prov:Entity.`. The line
-names the matching term of PROV, the W3C model for the origin of data. Only
-tables with evidence or results have the line.
+Some table comments end with a line such as `PROV: prov:Entity.`. The line names
+the matching term of PROV, the W3C model for the origin of data. Only tables
+with evidence or results have the line.
 
 ## Foreign keys
 

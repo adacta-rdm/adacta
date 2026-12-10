@@ -7,8 +7,8 @@ Chromium.
 
 - Keep this suite small. Test important and stable user tasks that need a
   browser, for example signing in or creating a sample batch.
-- A browser test shows that the task completes. Smaller tests check the
-  detailed rules.
+- A browser test shows that the task completes. Smaller tests check the detailed
+  rules.
 - Do not test unfinished screens, visual design, responsive layouts, wording,
   list order or counts, or single validation messages.
 
@@ -21,13 +21,11 @@ bun run test:e2e:ui
 bun x playwright show-report
 ```
 
-- `server.ts` deletes the data of the last run, loads the `demo` preset,
-  builds the app, and starts the production server on port 5273. This data is
-  separate from the development data. For example, the Bun runtime uses
-  `.adacta/e2e/`.
+- `server.ts` deletes the data of the last run, loads the `demo` preset, builds
+  the app, and starts the production server on port 5273. This data is separate
+  from the development data. For example, the Bun runtime uses `.adacta/e2e/`.
 - The tests use a production build. The development server reloads all open
-  pages when it prepares a new dependency, and that can stop a test at any
-  step.
+  pages when it prepares a new dependency, and that can stop a test at any step.
 - During test development, start the server once and use it for several runs.
   Restart it after a change to the app, because the build does not follow the
   source files:
@@ -48,12 +46,12 @@ PLAYWRIGHT_REUSE_SERVER=1 bun x playwright test
   `../fixtures`.
 - Get seed records by their file name from `../seed-data`. Do not copy seed
   values into a test. Give each new record a unique name.
-- Check the URL and one stable result that the user can see. Use an API
-  response only if the result is not visible.
-- Each test is independent and does one task. Tests run in parallel on the
-  same data.
-- Find elements by role, label, or accessible name. Use `input[name]` only for
-  a generated field without a label. Do not use CSS structure, XPath,
+- Check the URL and one stable result that the user can see. Use an API response
+  only if the result is not visible.
+- Each test is independent and does one task. Tests run in parallel on the same
+  data.
+- Find elements by role, label, or accessible name. Use `input[name]` only for a
+  generated field without a label. Do not use CSS structure, XPath,
   `waitForTimeout`, `first`, `nth`, or `data-testid`. If no accessible locator
   exists, fix the accessibility problem in the app first.
 - Keep locators in the test file. Do not make a page-object library.

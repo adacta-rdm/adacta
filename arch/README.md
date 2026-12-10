@@ -1,9 +1,9 @@
 # Architecture tests
 
-The tests in this directory check how the code of the repository is
-organized. They read every source file once, without running code. Each finding
-names the file, the rule, and the fix. Small sample graphs pin each rule, and
-the architecture tests enforce the rules on the repository, except the
+The tests in this directory check how the code of the repository is organized.
+They read every source file once, without running code. Each finding names the
+file, the rule, and the fix. Small sample graphs pin each rule, and the
+architecture tests enforce the rules on the repository, except the
 [switched-off checks](#switched-off-checks).
 
 The rules are one short algorithm:
@@ -30,9 +30,9 @@ for each source file:
   copy code to avoid a move.
 - A file of a layer imports only the layers that its class names.
 - A directory holds at most 20 source files.
-- Entry points are the files that the framework or a tool loads, so that no
-  file imports them: routes, middleware, tables, views, the root files of
-  `app/` and `drizzle/config.ts`, `scripts/`, `seed/`, `runtimes/`, `e2e/`, the
+- Entry points are the files that the framework or a tool loads, so that no file
+  imports them: routes, middleware, tables, views, the root files of `app/` and
+  `drizzle/config.ts`, `scripts/`, `seed/`, `runtimes/`, `e2e/`, the
   configuration in the root directory, the `cli.ts` of a package in `lib/`, and
   tests.
 - Production code and test code are two sides. Test code is the tests and
@@ -50,5 +50,5 @@ Path-independent syntax rules belong in oxlint.
 A check is an error or it is off. [switched-off.ts](switched-off.ts) lists the
 checks and lint rules that are off, because code on `main` does not pass them
 yet. `bun run arch:off` shows their findings; `bun run lint` and the tests do
-not. The change that removes the last finding of a check also removes the
-check from the list.
+not. The change that removes the last finding of a check also removes the check
+from the list.

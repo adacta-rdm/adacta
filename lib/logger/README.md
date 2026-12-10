@@ -7,13 +7,15 @@ fields to each line.
 
 ```ts
 const requestLogger = logger.bind({ requestId: crypto.randomUUID() });
-requestLogger.bind({ event: "request_completed", status: 200 }).info("Request completed");
+requestLogger
+	.bind({ event: "request_completed", status: 200 })
+	.info("Request completed");
 ```
 
 ## Levels
 
-`ADACTA_LOG_LEVEL` sets the lowest level that is written. The default is
-`info`. For example, `warn` writes warnings and errors.
+`ADACTA_LOG_LEVEL` sets the lowest level that is written. The default is `info`.
+For example, `warn` writes warnings and errors.
 
 | Level    | Use                                                  |
 | -------- | ---------------------------------------------------- |

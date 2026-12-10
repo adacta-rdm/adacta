@@ -1,7 +1,7 @@
 # P&ID symbols
 
-This directory has the symbols of the process and instrumentation diagrams.
-Each symbol file has its SVG drawing and its connection points.
+This directory has the symbols of the process and instrumentation diagrams. Each
+symbol file has its SVG drawing and its connection points.
 
 ## Components
 
@@ -37,8 +37,8 @@ The editor places each symbol by one reference point on its 10 px grid:
 | Inline fittings                             | 32 units                   |
 
 - The same sizes in a group keep symbols comparable, also after rotation.
-- Lines and stubs can extend past the body, so a view box can be larger than
-  the body.
+- Lines and stubs can extend past the body, so a view box can be larger than the
+  body.
 
 ## Lines and styles
 

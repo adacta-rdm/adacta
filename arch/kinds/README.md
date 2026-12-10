@@ -1,11 +1,11 @@
 # Kinds
 
-A kind is a class of files with one file in this directory. Every file has
-the same shape: its one export is `const kind`, a `FileKind`. The registry
-names each kind when it imports it, for example
-`import { kind as queries } from "./kinds/queries.ts"`. Entries that share a class
-name, such as `app-library.ts` and `packages.ts`, are still one file each. A
-kind carries everything that the architecture tests need to know about its
+A kind is a class of files with one file in this directory. Every file has the
+same shape: its one export is `const kind`, a `FileKind`. The registry names
+each kind when it imports it, for example
+`import { kind as queries } from "./kinds/queries.ts"`. Entries that share a
+class name, such as `app-library.ts` and `packages.ts`, are still one file each.
+A kind carries everything that the architecture tests need to know about its
 files: which paths it owns, the shape of a file, whether a tool loads it, its
 home, where its helpers go, and what it may import. The type
 [`FileKind`](../file-kind.ts) describes each value.

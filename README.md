@@ -25,12 +25,12 @@ bun run dev
 - `init:dev` creates the file `.env` for development. If `.env` exists, the
   command does not change it. Do not use this `.env` for a deployment.
 - Open <http://localhost:5173>. The development server signs in the user
-  `dev@adacta.test`, an administrator. If `.env` does not set
-  `ADACTA_DEV_USER`, sign in with the password `password`.
-- `seed:load <preset>` deletes the local data and loads the named preset.
-  For example, run `bun run seed:load demo`. Use it when the local data is in
-  an unclear state. It stops with an error when `NODE_ENV` is `production`.
-  See [seed/README.md](seed/README.md).
+  `dev@adacta.test`, an administrator. If `.env` does not set `ADACTA_DEV_USER`,
+  sign in with the password `password`.
+- `seed:load <preset>` deletes the local data and loads the named preset. For
+  example, run `bun run seed:load demo`. Use it when the local data is in an
+  unclear state. It stops with an error when `NODE_ENV` is `production`. See
+  [seed/README.md](seed/README.md).
 - `bun run dev` and `bun run start` apply pending migrations before the server
   starts. For schema changes, see [drizzle/README.md](drizzle/README.md).
 
@@ -63,8 +63,8 @@ decides where the database and the file storage are kept. See
 ## Application version
 
 Open `/version` without signing in. It shows the Git commit and the UTC build
-time. The suffix ` (modified)` means that tracked or untracked files had
-changes when the Vite configuration loaded.
+time. The suffix ` (modified)` means that tracked or untracked files had changes
+when the Vite configuration loaded.
 
 ## Environment variables
 
@@ -82,8 +82,8 @@ For the log format, see [lib/logger/README.md](lib/logger/README.md).
 
 ## Accounts
 
-Accounts are only by invitation. Administrators invite users from **Users**.
-For a new deployment, create the first administrator in a server terminal. The
+Accounts are only by invitation. Administrators invite users from **Users**. For
+a new deployment, create the first administrator in a server terminal. The
 command asks for the password and does not show it.
 
 ```bash
@@ -113,8 +113,8 @@ for their links, not the host of the request.
 - Set `ADACTA_SMTP_REQUIRE_TLS=false` only if the relay does not support
   STARTTLS.
 - For Cloudflare Email Service, use `smtp.mx.cloudflare.net`, port `465`,
-  `ADACTA_SMTP_SECURE=true`, the username `api_token`, and an API token with
-  the Email Sending permission as the password.
+  `ADACTA_SMTP_SECURE=true`, the username `api_token`, and an API token with the
+  Email Sending permission as the password.
 
 ## Funding and support
 

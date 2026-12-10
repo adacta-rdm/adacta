@@ -2,7 +2,11 @@
 title: Core concepts
 ---
 
-Adacta represents equipment, working places, samples, source files, and recorded data as separate real-world objects. It then records the relationships among them so that research data remains understandable and searchable. This page provides a short glossary; follow the links for fuller explanations. {% .lead %}
+{% .lead %} Adacta represents equipment, working places, samples, source files,
+and recorded data as separate real-world objects. It then records the
+relationships among them so that research data remains understandable and
+searchable. This page provides a short glossary; follow the links for fuller
+explanations.
 
 ## Rigs and equipment
 
@@ -36,4 +40,6 @@ Adacta represents equipment, working places, samples, source files, and recorded
 
 ## How the concepts connect
 
-A product describes a kind of equipment and its channels. Equipment is one physical unit of that product. A rig is the experimental device at which samples are measured. Its P&ID describes its configuration.
+A product describes a kind of equipment and its channels. Equipment is one
+physical unit of that product. A rig is the experimental device at which samples
+are measured. Its P&ID describes its configuration.
