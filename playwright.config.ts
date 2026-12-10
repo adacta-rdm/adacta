@@ -33,6 +33,9 @@ export default defineConfig({
 		video: "retain-on-failure",
 	},
 
+	// "Desktop Chrome" sets a Windows user agent on every system
+	// (https://playwright.dev/docs/emulation#devices). Keep it: the default user
+	// agent names HeadlessChrome, which isbot in app/entry.server.tsx detects.
 	projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
 
 	// The tests run against a production build, locally and in CI. The
